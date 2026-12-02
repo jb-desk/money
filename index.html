@@ -575,7 +575,7 @@
   <script>
     // ========================================================
     // ★ 아래 따옴표 안에 Google Apps Script 웹 앱 URL을 붙여넣으세요 ★
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec";
     // ========================================================
 
     let categories = []; // [{ name, limit }]
@@ -597,7 +597,7 @@
         e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
       });
 
-      if (!SCRIPT_URL || SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec')) {
+      if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec")) {
         document.getElementById('setupAlert').style.display = 'block';
         document.getElementById('summaryList').innerHTML =
           '<div class="empty-msg">Apps Script URL을 설정하면 데이터가 표시됩니다.</div>';
@@ -663,7 +663,7 @@
 
     // 구글 시트 데이터 로드
     async function loadData() {
-      if (!SCRIPT_URL || SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec')) return;
+      if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec")) return;
       showLoading(true);
       try {
         const res = await fetch(SCRIPT_URL);
