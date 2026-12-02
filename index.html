@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#3182f6" />
+  <title>내 가계부</title>
+  <style>
+    :root {
+      --bg: #f2f4f6;
+      --card: #ffffff;
+      --primary: #3182f6;
+      --primary-light: #e8f3ff;
+      --text: #191f28;
+      --sub: #6b7684;
+      --border: #e5e8eb;
+      --danger: #f04452;
+      --danger-light: #ffeeee;
+      --kakao: #fee500;
+      --kakao-text: #191919;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .month-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .month-label {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .refresh-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card.editing {
+      border: 2px solid var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* 요약 영역 */
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .total-label { font-size: 14px; color: var(--sub); font-weight: 600; }
+    .total-amount { font-size: 22px; font-weight: 800; }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .summary-cat { font-size: 15px; font-weight: 700; }
+    .summary-remain { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .summary-remain.over { color: var(--danger); }
+    .summary-remain.nolimit { color: var(--sub); font-weight: 600; font-size: 13px; }
+
+    .summary-sub {
+      font-size: 12px;
+      color: var(--sub);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .kakao-btn {
+      border: none;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* 입력 폼 */
+    .form-row { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    input[type="date"],
+    input[type="text"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .submit-btn {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cancel-btn {
+      width: 90px;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* 지출 내역 리스트 */
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .expense-item:last-child { border-bottom: none; }
+
+    .exp-left { min-width: 0; flex: 1; }
+
+    .exp-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .exp-date { font-size: 12px; color: var(--sub); font-weight: 600; }
+
+    .exp-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .exp-memo {
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exp-right { text-align: right; flex-shrink: 0; }
+    .exp-amount { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+
+    .exp-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-btn.del { color: var(--danger); border-color: #ffd6da; background: var(--danger-light); }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--sub);
+      font-size: 14px;
+      padding: 28px 0;
+    }
+
+    /* 모달 (카톡 공유) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .modal-close { border: none; background: none; font-size: 20px; cursor: pointer; color: var(--sub); }
+
+    .share-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .share-check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f9fafb;
+    }
+
+    .share-preview {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      resize: none;
+      margin-bottom: 12px;
+    }
+
+    /* 로딩 & 토스트 */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .loading-overlay.show { display: flex; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 31, 40, 0.92);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .setup-alert {
+      background: #fff3cd;
+      color: #664d03;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- URL 미설정 안내 -->
+    <div id="setupAlert" class="setup-alert">
+      <b>초기 설정 필요:</b> HTML 코드 안의 <code>SCRIPT_URL</code>에 Google Apps Script 웹 앱 주소를 붙여넣어 주세요.
+    </div>
+
+    <!-- 상단 월 이동 헤더 -->
+    <div class="header">
+      <div class="month-nav">
+        <button class="month-btn" onclick="changeMonth(-1)" aria-label="이전 달">◀</button>
+        <div id="monthLabel" class="month-label">2026년 12월</div>
+        <button class="month-btn" onclick="changeMonth(1)" aria-label="다음 달">▶</button>
+      </div>
+      <button class="refresh-btn" onclick="loadData()">🔄 새로고침</button>
+    </div>
+
+    <!-- 카테고리별 월 지출 및 잔여금액 -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">이번 달 카테고리별 현황</h2>
+        <button class="kakao-btn" onclick="openShareModal()">💬 카톡 공유</button>
+      </div>
+      <div class="total-box">
+        <span class="total-label">월 총 지출 (카드)</span>
+        <span id="totalSpent" class="total-amount">0원</span>
+      </div>
+      <div id="summaryList" class="summary-list">
+        <div class="empty-msg">데이터를 불러오는 중...</div>
+      </div>
+    </div>
+
+    <!-- 지출 입력 / 수정 카드 -->
+    <div id="formCard" class="card">
+      <div class="card-header">
+        <h2 id="formTitle" class="card-title">지출 입력</h2>
+      </div>
+      <form id="expenseForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <label class="form-label" for="dateInput">날짜</label>
+          <input type="date" id="dateInput" required />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">카테고리</label>
+          <div id="categoryPills" class="pill-group"></div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="amountInput">금액 (원)</label>
+          <input
+            type="text"
+            id="amountInput"
+            inputmode="numeric"
+            placeholder="예: 12,000"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="memoInput">내용</label>
+          <input
+            type="text"
+            id="memoInput"
+            placeholder="예: 점심 김치찌개, 쿠팡 생필품"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="cancelEditBtn" class="cancel-btn" onclick="cancelEdit()">취소</button>
+          <button type="submit" id="submitBtn" class="submit-btn">지출 저장</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 지출 내역 조회 -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">지출 내역</h2>
+        <span id="listCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
+      </div>
+      <div id="filterScroll" class="filter-scroll"></div>
+      <div id="expenseList" class="expense-list"></div>
+    </div>
+  </div>
+
+  <!-- 카톡 공유 모달 -->
+  <div id="shareModal" class="modal-backdrop" onclick="closeShareModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">공유할 카테고리 선택</h3>
+        <button class="modal-close" onclick="closeShareModal()">✕</button>
+      </div>
+      <div id="shareChecks" class="share-checks"></div>
+      <textarea id="sharePreview" class="share-preview" readonly></textarea>
+      <div class="btn-row">
+        <button type="button" class="cancel-btn" style="display:block; width:110px;" onclick="copyShareText()">텍스트 복사</button>
+        <button type="button" class="submit-btn" style="background:var(--kakao); color:var(--kakao-text);" onclick="shareToKakao()">카카오톡 공유</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading-overlay">구글 시트 동기화 중...</div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ========================================================
+    // ★ 아래 따옴표 안에 Google Apps Script 웹 앱 URL을 붙여넣으세요 ★
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
+    // ========================================================
+
+    let categories = []; // [{ name, limit }]
+    let expenses = [];   // [{ id, date, category, amount, memo }]
+    let currentMonth = getCurrentMonthKST();
+    let selectedCategory = '';
+    let activeFilter = '전체';
+    let editingId = null;
+
+    // 초기 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('dateInput').value = getTodayKST();
+      updateMonthLabel();
+
+      // 금액 자동 콤마 포맷팅
+      const amountInput = document.getElementById('amountInput');
+      amountInput.addEventListener('input', (e) => {
+        const raw = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+      });
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec')) {
+        document.getElementById('setupAlert').style.display = 'block';
+        document.getElementById('summaryList').innerHTML =
+          '<div class="empty-msg">Apps Script URL을 설정하면 데이터가 표시됩니다.</div>';
+        return;
+      }
+
+      loadData();
+    });
+
+    // 날짜 유틸 (한국 시간 기준)
+    function getTodayKST() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentMonthKST() {
+      return getTodayKST().slice(0, 7);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+
+    function formatWon(num) {
+      return Number(num || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('show', show);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // 월 이동
+    function changeMonth(delta) {
+      const [y, m] = currentMonth.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      currentMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      updateMonthLabel();
+      renderSummary();
+      renderList();
+    }
+
+    function updateMonthLabel() {
+      const [y, m] = currentMonth.split('-');
+      document.getElementById('monthLabel').textContent = `${y}년 ${Number(m)}월`;
+    }
+
+    // 구글 시트 데이터 로드
+    async function loadData() {
+      if (!SCRIPT_URL || SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec')) return;
+      showLoading(true);
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || '불러오기 실패');
+
+        categories = data.categories || [];
+        expenses = data.expenses || [];
+
+        if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
+          selectedCategory = categories.length > 0 ? categories[0].name : '';
+        }
+
+        renderCategoryPills();
+        renderFilterPills();
+        renderSummary();
+        renderList();
+      } catch (err) {
+        alert('데이터를 불러오지 못했습니다.\n' + err.message);
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    // 입력 폼 카테고리 버튼 렌더링
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      if (categories.length === 0) {
+        container.innerHTML = '<span style="font-size:13px; color:var(--sub);">구글 시트 [설정] 탭에 카테고리를 추가해 주세요.</span>';
+        return;
+      }
+
+      // 수정 중인 내역이 삭제된 카테고리일 경우 임시 표시
+      const list = [...categories.map(c => c.name)];
+      if (selectedCategory && !list.includes(selectedCategory)) {
+        list.push(selectedCategory);
+      }
+
+      container.innerHTML = list.map(name => `
+        <button
+          type="button"
+          class="pill ${name === selectedCategory ? 'active' : ''}"
+          onclick="selectCategory('${escapeHtml(name)}')"
+        >${escapeHtml(name)}</button>
+      `).join('');
+    }
+
+    function selectCategory(name) {
+      selectedCategory = name;
+      renderCategoryPills();
+    }
+
+    // 내역 필터 버튼 렌더링
+    function renderFilterPills() {
+      const container = document.getElementById('filterScroll');
+      const names = ['전체', ...categories.map(c => c.name)];
+      if (!names.includes(activeFilter)) activeFilter = '전체';
+
+      container.innerHTML = names.map(name => `
+        <button
+          type="button"
+          class="filter-pill ${name === activeFilter ? 'active' : ''}"
+          onclick="setFilter('${escapeHtml(name)}')"
+        >${escapeHtml(name)}</button>
+      `).join('');
+    }
+
+    function setFilter(name) {
+      activeFilter = name;
+      renderFilterPills();
+      renderList();
+    }
+
+    // 해당 월 지출 내역 추출
+    function getMonthExpenses() {
+      return expenses.filter(item => String(item.date).startsWith(currentMonth));
+    }
+
+    // 카테고리별 요약 렌더링
+    function renderSummary() {
+      const monthExps = getMonthExpenses();
+      const total = monthExps.reduce((sum, item) => sum + item.amount, 0);
+      document.getElementById('totalSpent').textContent = formatWon(total);
+
+      const spentMap = {};
+      monthExps.forEach(item => {
+        spentMap[item.category] = (spentMap[item.category] || 0) + item.amount;
+      });
+
+      const knownNames = new Set(categories.map(c => c.name));
+      const container = document.getElementById('summaryList');
+
+      if (categories.length === 0) {
+        container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>';
+        return;
+      }
+
+      let html = categories.map(cat => {
+        const spent = spentMap[cat.name] || 0;
+        const limit = cat.limit || 0;
+        let remainHtml = '';
+        let subRight = '';
+
+        if (limit > 0) {
+          const remain = limit - spent;
+          if (remain >= 0) {
+            remainHtml = `<span class="summary-remain">${formatWon(remain)} 남음</span>`;
+          } else {
+            remainHtml = `<span class="summary-remain over">${formatWon(Math.abs(remain))} 초과</span>`;
+          }
+          subRight = `한도 ${formatWon(limit)}`;
+        } else {
+          remainHtml = `<span class="summary-remain nolimit">한도 미설정</span>`;
+          subRight = '';
+        }
+
+        return `
+          <div class="summary-item">
+            <div class="summary-top">
+              <span class="summary-cat">${escapeHtml(cat.name)}</span>
+              ${remainHtml}
+            </div>
+            <div class="summary-sub">
+              <span>사용 ${formatWon(spent)}</span>
+              <span>${subRight}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 설정 시트에서 삭제/변경된 과거 카테고리가 이번 달에 있을 경우 합산 표시
+      const otherSpent = Object.entries(spentMap)
+        .filter(([name]) => !knownNames.has(name))
+        .reduce((sum, [, val]) => sum + val, 0);
+
+      if (otherSpent > 0) {
+        html += `
+          <div class="summary-item">
+            <div class="summary-top">
+              <span class="summary-cat" style="color:var(--sub);">기타 (변경/삭제된 카테고리)</span>
+              <span class="summary-remain nolimit">사용 ${formatWon(otherSpent)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // 지출 내역 리스트 렌더링
+    function renderList() {
+      let list = getMonthExpenses();
+      if (activeFilter !== '전체') {
+        list = list.filter(item => item.category === activeFilter);
+      }
+
+      // 최신 날짜순 정렬
+      list.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return b.id.localeCompare(a.id);
+      });
+
+      document.getElementById('listCount').textContent = `${list.length}건`;
+      const container = document.getElementById('expenseList');
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-msg">등록된 지출 내역이 없습니다.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const shortDate = item.date.length >= 10 ? `${item.date.slice(5, 7)}/${item.date.slice(8, 10)}` : item.date;
+        return `
+          <div class="expense-item">
+            <div class="exp-left">
+              <div class="exp-meta">
+                <span class="exp-date">${escapeHtml(shortDate)}</span>
+                <span class="exp-badge">${escapeHtml(item.category)}</span>
+              </div>
+              <div class="exp-memo">${escapeHtml(item.memo || '(내용 없음)')}</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-amount">-${formatWon(item.amount)}</div>
+              <div class="exp-actions">
+                <button type="button" class="mini-btn" onclick="startEdit('${escapeHtml(item.id)}')">수정</button>
+                <button type="button" class="mini-btn del" onclick="deleteExpense('${escapeHtml(item.id)}')">삭제</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 저장 / 수정 전송
+    async function handleSubmit(e) {
+      e.preventDefault();
+      if (!selectedCategory) {
+        alert('카테고리를 선택해 주세요.');
+        return;
+      }
+
+      const date = document.getElementById('dateInput').value;
+      const amountRaw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
+      const amount = Number(amountRaw);
+      const memo = document.getElementById('memoInput').value.trim();
+
+      if (!amount || amount <= 0) {
+        alert('올바른 금액을 입력해 주세요.');
+        return;
+      }
+
+      const payload = editingId
+        ? { action: 'update', id: editingId, date, category: selectedCategory, amount, memo }
+        : { action: 'add', date, category: selectedCategory, amount, memo };
+
+      showLoading(true);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status !== 'ok') throw new Error(result.message || '저장 실패');
+
+        const wasEdit = Boolean(editingId);
+        cancelEdit();
+        // 입력한 날짜의 월로 자동 맞춤
+        currentMonth = date.slice(0, 7);
+        updateMonthLabel();
+
+        await loadData();
+        showToast(wasEdit ? '내역이 수정되었습니다.' : '지출이 저장되었습니다.');
+      } catch (err) {
+        alert('처리 중 오류가 발생했습니다.\n' + err.message);
+        showLoading(false);
+      }
+    }
+
+    // 수정 모드 진입
+    function startEdit(id) {
+      const target = expenses.find(item => item.id === id);
+      if (!target) return;
+
+      editingId = target.id;
+      document.getElementById('dateInput').value = target.date;
+      selectedCategory = target.category;
+      document.getElementById('amountInput').value = Number(target.amount).toLocaleString('ko-KR');
+      document.getElementById('memoInput').value = target.memo;
+
+      document.getElementById('formTitle').textContent = '지출 내역 수정 중';
+      document.getElementById('submitBtn').textContent = '수정 완료';
+      document.getElementById('cancelEditBtn').style.display = 'block';
+      document.getElementById('formCard').classList.add('editing');
+
+      renderCategoryPills();
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      document.getElementById('amountInput').value = '';
+      document.getElementById('memoInput').value = '';
+      document.getElementById('dateInput').value = getTodayKST();
+
+      document.getElementById('formTitle').textContent = '지출 입력';
+      document.getElementById('submitBtn').textContent = '지출 저장';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('formCard').classList.remove('editing');
+
+      if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) {
+        selectedCategory = categories[0].name;
+      }
+      renderCategoryPills();
+    }
+
+    // 삭제
+    async function deleteExpense(id) {
+      if (!confirm('이 지출 내역을 삭제할까요?')) return;
+
+      showLoading(true);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        const result = await res.json();
+        if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
+
+        if (editingId === id) cancelEdit();
+        await loadData();
+        showToast('내역이 삭제되었습니다.');
+      } catch (err) {
+        alert('삭제 중 오류가 발생했습니다.\n' + err.message);
+        showLoading(false);
+      }
+    }
+
+    // ========================================================
+    // 카카오톡 공유 기능 (모바일 Web Share API / PC 클립보드 복사)
+    // ========================================================
+    function openShareModal() {
+      const container = document.getElementById('shareChecks');
+      container.innerHTML = categories.map((cat, idx) => `
+        <label class="share-check-label">
+          <input type="checkbox" value="${escapeHtml(cat.name)}" checked onchange="updateSharePreview()" />
+          <span>${escapeHtml(cat.name)}</span>
+        </label>
+      `).join('');
+
+      updateSharePreview();
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function closeShareModal(e) {
+      if (e && e.target !== document.getElementById('shareModal')) return;
+      document.getElementById('shareModal').classList.remove('open');
+    }
+
+    function updateSharePreview() {
+      const checkedNames = Array.from(document.querySelectorAll('#shareChecks input:checked'))
+        .map(el => el.value);
+
+      const monthExps = getMonthExpenses();
+      const spentMap = {};
+      monthExps.forEach(item => {
+        spentMap[item.category] = (spentMap[item.category] || 0) + item.amount;
+      });
+
+      const [, m] = currentMonth.split('-');
+      const today = getTodayKST();
+      const todayShort = `${Number(today.slice(5, 7))}/${Number(today.slice(8, 10))}`;
+
+      if (checkedNames.length === 0) {
+        document.getElementById('sharePreview').value = '공유할 카테고리를 하나 이상 선택해 주세요.';
+        return;
+      }
+
+      const lines = [`[${Number(m)}월 가계부 잔여금액] (${todayShort} 기준)`];
+      checkedNames.forEach(name => {
+        const cat = categories.find(c => c.name === name);
+        const spent = spentMap[name] || 0;
+        const limit = cat ? cat.limit : 0;
+
+        if (limit > 0) {
+          const remain = limit - spent;
+          const statusText = remain >= 0
+            ? `${formatWon(remain)} 남음`
+            : `${formatWon(Math.abs(remain))} 초과`;
+          lines.push(`• ${name}: ${statusText} (사용 ${formatWon(spent)} / 한도 ${formatWon(limit)})`);
+        } else {
+          lines.push(`• ${name}: ${formatWon(spent)} 사용 (한도 미설정)`);
+        }
+      });
+
+      document.getElementById('sharePreview').value = lines.join('\n');
+    }
+
+    async function shareToKakao() {
+      const text = document.getElementById('sharePreview').value;
+      if (!text || text.includes('하나 이상 선택')) {
+        showToast('공유할 카테고리를 선택해 주세요.');
+        return;
+      }
+
+      // 갤럭시 모바일 브라우저: 기본 공유창 호출 (카카오톡 바로 선택 가능)
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: '가계부 잔여금액', text });
+          closeShareModal();
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return; // 사용자가 공유창 닫음
+        }
+      }
+
+      // PC 등 공유창 미지원 환경: 클립보드 자동 복사
+      await copyShareText();
+    }
+
+    async function copyShareText() {
+      const textarea = document.getElementById('sharePreview');
+      const text = textarea.value;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          textarea.select();
+          document.execCommand('copy');
+        }
+        showToast('클립보드에 복사되었습니다! 카톡에 붙여넣기 하세요.');
+        closeShareModal();
+      } catch (err) {
+        alert('복사에 실패했습니다. 텍스트를 직접 길게 눌러 복사해 주세요.');
+      }
+    }
+  </script>
+</body>
+</html>
