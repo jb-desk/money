@@ -452,26 +452,10 @@
     }
 
     .toast.show { opacity: 1; }
-
-    .setup-alert {
-      background: #fff3cd;
-      color: #664d03;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      line-height: 1.45;
-      display: none;
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- URL 미설정 안내 -->
-    <div id="setupAlert" class="setup-alert">
-      <b>초기 설정 필요:</b> HTML 코드 안의 <code>SCRIPT_URL</code>에 Google Apps Script 웹 앱 주소를 붙여넣어 주세요.
-    </div>
-
     <!-- 상단 월 이동 헤더 -->
     <div class="header">
       <div class="month-nav">
@@ -573,10 +557,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ========================================================
-    // ★ 아래 따옴표 안에 Google Apps Script 웹 앱 URL을 붙여넣으세요 ★
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec";
-    // ========================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
 
     let categories = []; // [{ name, limit }]
     let expenses = [];   // [{ id, date, category, amount, memo }]
@@ -597,13 +578,6 @@
         e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
       });
 
-      if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec")) {
-        document.getElementById('setupAlert').style.display = 'block';
-        document.getElementById('summaryList').innerHTML =
-          '<div class="empty-msg">Apps Script URL을 설정하면 데이터가 표시됩니다.</div>';
-        return;
-      }
-
       loadData();
     });
 
@@ -622,11 +596,11 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '\u0026amp;')
+        .replace(/</g, '\u0026lt;')
+        .replace(/>/g, '\u0026gt;')
+        .replace(/"/g, '\u0026quot;')
+        .replace(/'/g, '\u0026#39;');
     }
 
     function formatWon(num) {
@@ -663,7 +637,6 @@
 
     // 구글 시트 데이터 로드
     async function loadData() {
-      if (!SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec")) return;
       showLoading(true);
       try {
         const res = await fetch(SCRIPT_URL);
@@ -696,7 +669,6 @@
         return;
       }
 
-      // 수정 중인 내역이 삭제된 카테고리일 경우 임시 표시
       const list = [...categories.map(c => c.name)];
       if (selectedCategory && !list.includes(selectedCategory)) {
         list.push(selectedCategory);
@@ -794,7 +766,6 @@
         `;
       }).join('');
 
-      // 설정 시트에서 삭제/변경된 과거 카테고리가 이번 달에 있을 경우 합산 표시
       const otherSpent = Object.entries(spentMap)
         .filter(([name]) => !knownNames.has(name))
         .reduce((sum, [, val]) => sum + val, 0);
@@ -820,7 +791,6 @@
         list = list.filter(item => item.category === activeFilter);
       }
 
-      // 최신 날짜순 정렬
       list.sort((a, b) => {
         if (b.date !== a.date) return b.date.localeCompare(a.date);
         return b.id.localeCompare(a.id);
@@ -891,7 +861,6 @@
 
         const wasEdit = Boolean(editingId);
         cancelEdit();
-        // 입력한 날짜의 월로 자동 맞춤
         currentMonth = date.slice(0, 7);
         updateMonthLabel();
 
@@ -963,12 +932,10 @@
       }
     }
 
-    // ========================================================
-    // 카카오톡 공유 기능 (모바일 Web Share API / PC 클립보드 복사)
-    // ========================================================
+    // 카카오톡 공유 기능
     function openShareModal() {
       const container = document.getElementById('shareChecks');
-      container.innerHTML = categories.map((cat, idx) => `
+      container.innerHTML = categories.map(cat => `
         <label class="share-check-label">
           <input type="checkbox" value="${escapeHtml(cat.name)}" checked onchange="updateSharePreview()" />
           <span>${escapeHtml(cat.name)}</span>
@@ -1030,18 +997,16 @@
         return;
       }
 
-      // 갤럭시 모바일 브라우저: 기본 공유창 호출 (카카오톡 바로 선택 가능)
       if (navigator.share) {
         try {
           await navigator.share({ title: '가계부 잔여금액', text });
           closeShareModal();
           return;
         } catch (err) {
-          if (err.name === 'AbortError') return; // 사용자가 공유창 닫음
+          if (err.name === 'AbortError') return;
         }
       }
 
-      // PC 등 공유창 미지원 환경: 클립보드 자동 복사
       await copyShareText();
     }
 
