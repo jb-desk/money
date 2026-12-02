@@ -146,9 +146,7 @@
     .mom-badge.more { background: var(--danger-light); color: var(--danger); }
 
     /* 지출 비중 스택 바 */
-    .share-bar-wrap {
-      margin-top: 12px;
-    }
+    .share-bar-wrap { margin-top: 12px; }
 
     .share-bar {
       display: flex;
@@ -242,7 +240,6 @@
     .summary-remain.over { color: var(--danger); }
     .summary-remain.nolimit { color: var(--sub); font-weight: 600; font-size: 13px; }
 
-    /* 진행률 바 */
     .progress-track {
       width: 100%;
       height: 8px;
@@ -280,6 +277,42 @@
       cursor: pointer;
     }
 
+    /* 고정지출 원클릭 프리셋 바 */
+    .preset-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preset-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-chip {
+      border: 1px solid #d0e2ff;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
     /* 입력 폼 */
     .form-row { margin-bottom: 12px; }
     .form-label {
@@ -291,7 +324,8 @@
     }
 
     input[type="date"],
-    input[type="text"] {
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
       height: 44px;
       padding: 0 12px;
@@ -326,6 +360,64 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    /* 개월수 선택 영역 */
+    .months-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .month-chip {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .month-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .months-custom {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .months-custom input {
+      width: 64px;
+      height: 36px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 6px;
+    }
+
+    .months-custom span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .months-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: none;
     }
 
     .btn-row {
@@ -497,7 +589,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .share-check-label {
@@ -513,9 +605,26 @@
       background: #f9fafb;
     }
 
+    .share-option-box {
+      background: #f2f4f6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .share-option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
     .share-preview {
       width: 100%;
-      min-height: 120px;
+      min-height: 155px;
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -577,7 +686,7 @@
       <button class="refresh-btn" onclick="loadData()">🔄 새로고침</button>
     </div>
 
-    <!-- 카테고리별 월 지출 및 잔여금액 (2단계 시각화 적용) -->
+    <!-- 카테고리별 월 지출 및 잔여금액 -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">이번 달 카테고리별 현황</h2>
@@ -604,10 +713,19 @@
       <div class="card-header">
         <h2 id="formTitle" class="card-title">지출 입력</h2>
       </div>
+
+      <!-- 고정지출 원클릭 프리셋 -->
+      <div id="presetBox" class="preset-box" style="display:none;">
+        <div class="preset-label">
+          <span>⚡ 고정지출 빠른 입력 (시트 [고정지출] 탭 관리)</span>
+        </div>
+        <div id="presetScroll" class="preset-scroll"></div>
+      </div>
+
       <form id="expenseForm" onsubmit="handleSubmit(event)">
         <div class="form-row">
-          <label class="form-label" for="dateInput">날짜</label>
-          <input type="date" id="dateInput" required />
+          <label class="form-label" for="dateInput">날짜 (시작일)</label>
+          <input type="date" id="dateInput" required onchange="updateMonthsHint()" />
         </div>
 
         <div class="form-row">
@@ -632,9 +750,32 @@
           <input
             type="text"
             id="memoInput"
-            placeholder="예: 점심 김치찌개, 쿠팡 생필품"
+            placeholder="예: 점심 김치찌개, 인터넷 요금"
             autocomplete="off"
           />
+        </div>
+
+        <!-- 고정지출/할부 개월수 지정 -->
+        <div id="monthsRowWrap" class="form-row">
+          <label class="form-label">고정지출 반복 개월수</label>
+          <div class="months-row">
+            <button type="button" class="month-chip active" data-m="1" onclick="setMonths(1)">1개월(단건)</button>
+            <button type="button" class="month-chip" data-m="3" onclick="setMonths(3)">3개월</button>
+            <button type="button" class="month-chip" data-m="6" onclick="setMonths(6)">6개월</button>
+            <button type="button" class="month-chip" data-m="12" onclick="setMonths(12)">12개월</button>
+            <div class="months-custom">
+              <input
+                type="number"
+                id="monthsInput"
+                min="1"
+                max="60"
+                value="1"
+                oninput="onCustomMonthsInput()"
+              />
+              <span>개월</span>
+            </div>
+          </div>
+          <div id="monthsHint" class="months-hint"></div>
         </div>
 
         <div class="btn-row">
@@ -663,6 +804,12 @@
         <button class="modal-close" onclick="closeShareModal()">✕</button>
       </div>
       <div id="shareChecks" class="share-checks"></div>
+      <div class="share-option-box">
+        <label class="share-option-label">
+          <input type="checkbox" id="includeDetailsCheck" checked onchange="updateSharePreview()" />
+          <span>최근 5일치 지출내역 함께 포함</span>
+        </label>
+      </div>
       <textarea id="sharePreview" class="share-preview" readonly></textarea>
       <div class="btn-row">
         <button type="button" class="cancel-btn" style="display:block; width:110px;" onclick="copyShareText()">텍스트 복사</button>
@@ -678,8 +825,9 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
     const CHART_COLORS = ['#3182f6', '#00c471', '#ff8a00', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
 
-    let categories = []; // [{ name, limit }]
-    let expenses = [];   // [{ id, date, category, amount, memo }]
+    let categories = [];   // [{ name, limit }]
+    let fixedPresets = []; // [{ name, category, amount, months }]
+    let expenses = [];     // [{ id, date, category, amount, memo }]
     let currentMonth = getCurrentMonthKST();
     let selectedCategory = '';
     let activeFilter = '전체';
@@ -718,13 +866,28 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function shiftDays(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      const yy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function addMonthsYM(ym, addMonths) {
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(y, (m - 1) + addMonths, 1);
+      return `${dt.getFullYear()}년 ${dt.getMonth() + 1}월`;
+    }
+
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '\u0026amp;')
-        .replace(/</g, '\u0026lt;')
-        .replace(/>/g, '\u0026gt;')
-        .replace(/"/g, '\u0026quot;')
-        .replace(/'/g, '\u0026#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function formatWon(num) {
@@ -768,12 +931,14 @@
         if (data.status !== 'ok') throw new Error(data.message || '불러오기 실패');
 
         categories = data.categories || [];
+        fixedPresets = data.fixedPresets || [];
         expenses = data.expenses || [];
 
         if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
           selectedCategory = categories.length > 0 ? categories[0].name : '';
         }
 
+        renderFixedPresets();
         renderCategoryPills();
         renderFilterPills();
         renderSummary();
@@ -783,6 +948,83 @@
       } finally {
         showLoading(false);
       }
+    }
+
+    // 고정지출 원클릭 프리셋 렌더링
+    function renderFixedPresets() {
+      const box = document.getElementById('presetBox');
+      const container = document.getElementById('presetScroll');
+
+      if (editingId || fixedPresets.length === 0) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'block';
+      container.innerHTML = fixedPresets.map((item, idx) => {
+        const mTag = item.months > 1 ? ` · ${item.months}개월` : '';
+        return `
+          <button type="button" class="preset-chip" onclick="applyFixedPreset(${idx})">
+            ${escapeHtml(item.name)} (${Number(item.amount).toLocaleString('ko-KR')}원${mTag})
+          </button>
+        `;
+      }).join('');
+    }
+
+    function applyFixedPreset(idx) {
+      const item = fixedPresets[idx];
+      if (!item) return;
+
+      if (item.category) {
+        selectedCategory = item.category;
+        renderCategoryPills();
+      }
+      document.getElementById('amountInput').value = item.amount > 0
+        ? Number(item.amount).toLocaleString('ko-KR')
+        : '';
+      document.getElementById('memoInput').value = item.name;
+      setMonths(item.months || 1);
+
+      showToast(`'${item.name}' 입력됨 · 개월수 확인 후 저장하세요.`);
+    }
+
+    // 개월수 선택 제어
+    function setMonths(m) {
+      const val = Math.max(1, Math.min(60, Number(m) || 1));
+      document.getElementById('monthsInput').value = val;
+      document.querySelectorAll('.month-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.m) === val);
+      });
+      updateMonthsHint();
+    }
+
+    function onCustomMonthsInput() {
+      const val = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
+      document.querySelectorAll('.month-chip').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.m) === val);
+      });
+      updateMonthsHint();
+    }
+
+    function updateMonthsHint() {
+      const hint = document.getElementById('monthsHint');
+      const submitBtn = document.getElementById('submitBtn');
+      const m = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
+
+      if (editingId || m <= 1) {
+        hint.style.display = 'none';
+        if (!editingId) submitBtn.textContent = '지출 저장';
+        return;
+      }
+
+      const dateVal = document.getElementById('dateInput').value || getTodayKST();
+      const startYM = dateVal.slice(0, 7);
+      const startLabel = addMonthsYM(startYM, 0);
+      const endLabel = addMonthsYM(startYM, m - 1);
+
+      hint.style.display = 'block';
+      hint.textContent = `📅 ${startLabel} ~ ${endLabel}까지 총 ${m}개월간 매월 자동 등록됩니다.`;
+      submitBtn.textContent = `${m}개월 고정지출 저장`;
     }
 
     // 입력 폼 카테고리 버튼 렌더링
@@ -844,7 +1086,7 @@
       const total = monthExps.reduce((sum, item) => sum + item.amount, 0);
       document.getElementById('totalSpent').textContent = formatWon(total);
 
-      // 1. 전월 대비 증감 계산
+      // 전월 대비 증감 계산
       const prevMonth = getPrevMonthStr(currentMonth);
       const prevExps = getMonthExpenses(prevMonth);
       const prevTotal = prevExps.reduce((sum, item) => sum + item.amount, 0);
@@ -877,7 +1119,7 @@
 
       const knownNames = new Set(categories.map(c => c.name));
 
-      // 2. 카테고리별 지출 비중 스택 바
+      // 카테고리별 지출 비중 스택 바
       const shareBarWrap = document.getElementById('shareBarWrap');
       const shareBar = document.getElementById('shareBar');
       const shareLegend = document.getElementById('shareLegend');
@@ -889,7 +1131,7 @@
           if (val > 0) {
             segments.push({
               name: cat.name,
-              val,
+              val: val,
               pct: Math.round((val / total) * 100),
               color: CHART_COLORS[idx % CHART_COLORS.length]
             });
@@ -925,7 +1167,7 @@
         shareBarWrap.style.display = 'none';
       }
 
-      // 3. 카테고리별 한도 진행률 바 카드
+      // 카테고리별 한도 진행률 바 카드
       const container = document.getElementById('summaryList');
       if (categories.length === 0) {
         container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>';
@@ -1063,6 +1305,7 @@
       const amountRaw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
       const amount = Number(amountRaw);
       const memo = document.getElementById('memoInput').value.trim();
+      const months = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
 
       if (!amount || amount <= 0) {
         alert('올바른 금액을 입력해 주세요.');
@@ -1070,8 +1313,8 @@
       }
 
       const payload = editingId
-        ? { action: 'update', id: editingId, date, category: selectedCategory, amount, memo }
-        : { action: 'add', date, category: selectedCategory, amount, memo };
+        ? { action: 'update', id: editingId, date: date, category: selectedCategory, amount: amount, memo: memo }
+        : { action: 'add', date: date, category: selectedCategory, amount: amount, memo: memo, months: months };
 
       showLoading(true);
       try {
@@ -1089,7 +1332,13 @@
         updateMonthLabel();
 
         await loadData();
-        showToast(wasEdit ? '내역이 수정되었습니다.' : '지출이 저장되었습니다.');
+        if (wasEdit) {
+          showToast('내역이 수정되었습니다.');
+        } else if (months > 1) {
+          showToast(`${months}개월 고정지출이 모두 등록되었습니다.`);
+        } else {
+          showToast('지출이 저장되었습니다.');
+        }
       } catch (err) {
         alert('처리 중 오류가 발생했습니다.\n' + err.message);
         showLoading(false);
@@ -1110,8 +1359,10 @@
       document.getElementById('formTitle').textContent = '지출 내역 수정 중';
       document.getElementById('submitBtn').textContent = '수정 완료';
       document.getElementById('cancelEditBtn').style.display = 'block';
+      document.getElementById('monthsRowWrap').style.display = 'none';
       document.getElementById('formCard').classList.add('editing');
 
+      renderFixedPresets();
       renderCategoryPills();
       document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1123,13 +1374,15 @@
       document.getElementById('dateInput').value = getTodayKST();
 
       document.getElementById('formTitle').textContent = '지출 입력';
-      document.getElementById('submitBtn').textContent = '지출 저장';
       document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('monthsRowWrap').style.display = 'block';
       document.getElementById('formCard').classList.remove('editing');
+      setMonths(1);
 
       if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) {
         selectedCategory = categories[0].name;
       }
+      renderFixedPresets();
       renderCategoryPills();
     }
 
@@ -1142,7 +1395,7 @@
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', id })
+          body: JSON.stringify({ action: 'delete', id: id })
         });
         const result = await res.json();
         if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
@@ -1156,7 +1409,7 @@
       }
     }
 
-    // 카카오톡 공유 기능
+    // 카카오톡 공유 기능 (카테고리 요약 + 최근 5일치 내역)
     function openShareModal() {
       const container = document.getElementById('shareChecks');
       container.innerHTML = categories.map(cat => `
@@ -1178,6 +1431,7 @@
     function updateSharePreview() {
       const checkedNames = Array.from(document.querySelectorAll('#shareChecks input:checked'))
         .map(el => el.value);
+      const includeDetails = document.getElementById('includeDetailsCheck').checked;
 
       const monthExps = getMonthExpenses(currentMonth);
       const spentMap = {};
@@ -1211,6 +1465,39 @@
         }
       });
 
+      // 최근 5일치 지출 내역 추가 (체크된 카테고리 기준)
+      if (includeDetails) {
+        const selectedSet = new Set(checkedNames);
+        const catExps = monthExps.filter(item => selectedSet.has(item.category));
+
+        let anchorDate = today;
+        if (currentMonth !== getCurrentMonthKST() && catExps.length > 0) {
+          anchorDate = catExps.reduce((max, item) => (item.date > max ? item.date : max), catExps[0].date);
+        }
+        const cutoffDate = shiftDays(anchorDate, -4);
+
+        const recent5Days = catExps
+          .filter(item => item.date >= cutoffDate && item.date <= anchorDate)
+          .sort((a, b) => {
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return b.id.localeCompare(a.id);
+          });
+
+        lines.push('');
+        lines.push('[최근 5일 지출내역]');
+        if (recent5Days.length === 0) {
+          lines.push('- 최근 5일간 지출 내역 없음');
+        } else {
+          recent5Days.forEach(item => {
+            const shortD = item.date.length >= 10
+              ? `${item.date.slice(5, 7)}/${item.date.slice(8, 10)}`
+              : item.date;
+            const memoPart = item.memo ? ` (${item.memo})` : '';
+            lines.push(`- ${shortD} [${item.category}] ${formatWon(item.amount)}${memoPart}`);
+          });
+        }
+      }
+
       document.getElementById('sharePreview').value = lines.join('\n');
     }
 
@@ -1223,7 +1510,7 @@
 
       if (navigator.share) {
         try {
-          await navigator.share({ title: '가계부 잔여금액', text });
+          await navigator.share({ title: '가계부 잔여금액', text: text });
           closeShareModal();
           return;
         } catch (err) {
