@@ -833,10 +833,10 @@
 
   <div id="loading" class="loading-overlay">구글 시트 동기화 중...</div>
   <div id="toast" class="toast"></div>
-
-  <script>
+<script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
     const CHART_COLORS = ['#3182f6', '#00c471', '#ff8a00', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
+    const CACHE_KEY = 'my_ledger_cache_v1';
 
     let categories = [];
     let fixedPresets = [];
@@ -845,6 +845,7 @@
     let selectedCategory = '';
     let activeFilter = '전체';
     let editingId = null;
+    let hasRenderedOnce = false;
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dateInput').value = getTodayKST();
@@ -856,8 +857,56 @@
         e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
       });
 
-      loadData();
+      const hasCache = loadCache();
+      if (hasCache) {
+        if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
+          selectedCategory = categories.length > 0 ? categories[0].name : '';
+        }
+        renderFixedPresets();
+        renderCategoryPills();
+        renderFilterPills();
+        renderSummary();
+        renderList();
+        hasRenderedOnce = true;
+      }
+
+      loadData(hasCache);
     });
+
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          categories: categories,
+          fixedPresets: fixedPresets,
+          expenses: expenses
+        }));
+      } catch (e) {}
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.expenses)) {
+          return false;
+        }
+        categories = parsed.categories;
+        fixedPresets = parsed.fixedPresets || [];
+        expenses = parsed.expenses;
+        return categories.length > 0 || expenses.length > 0;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setSyncButtonState(syncing) {
+      const btn = document.querySelector('.refresh-btn');
+      if (!btn) return;
+      btn.textContent = syncing ? '⏳ 동기화중...' : '🔄 새로고침';
+      btn.disabled = syncing;
+      btn.style.opacity = syncing ? '0.65' : '1';
+    }
 
     function getTodayKST() {
       const now = new Date();
@@ -906,8 +955,10 @@
       return Number(num || 0).toLocaleString('ko-KR') + '원';
     }
 
-    function showLoading(show) {
-      document.getElementById('loading').classList.toggle('show', show);
+    function showLoading(show, text) {
+      const el = document.getElementById('loading');
+      if (text) el.textContent = text;
+      el.classList.toggle('show', show);
     }
 
     let toastTimer = null;
@@ -933,8 +984,11 @@
       document.getElementById('monthLabel').textContent = `${y}년 ${Number(m)}월`;
     }
 
-    async function loadData() {
-      showLoading(true);
+    async function loadData(isBackground = false) {
+      const useOverlay = !isBackground && !hasRenderedOnce;
+      if (useOverlay) showLoading(true, '구글 시트 동기화 중...');
+      setSyncButtonState(true);
+
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
@@ -943,6 +997,7 @@
         categories = data.categories || [];
         fixedPresets = data.fixedPresets || [];
         expenses = data.expenses || [];
+        saveCache();
 
         if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
           selectedCategory = categories.length > 0 ? categories[0].name : '';
@@ -953,10 +1008,20 @@
         renderFilterPills();
         renderSummary();
         renderList();
+        hasRenderedOnce = true;
+
+        if (!isBackground && !useOverlay) {
+          showToast('최신 내역으로 동기화되었습니다.');
+        }
       } catch (err) {
-        alert('데이터를 불러오지 못했습니다.\n' + err.message);
+        if (!hasRenderedOnce) {
+          alert('데이터를 불러오지 못했습니다.\n' + err.message);
+        } else {
+          showToast('동기화 지연 · 잠시 후 새로고침을 눌러주세요.');
+        }
       } finally {
-        showLoading(false);
+        setSyncButtonState(false);
+        if (useOverlay) showLoading(false);
       }
     }
 
@@ -1311,11 +1376,13 @@
         return;
       }
 
-      const payload = editingId
-        ? { action: 'update', id: editingId, date: date, category: selectedCategory, amount: amount, memo: memo }
-        : { action: 'add', date: date, category: selectedCategory, amount: amount, memo: memo, months: months };
+      const targetEditId = editingId;
+      const targetCat = selectedCategory;
+      const payload = targetEditId
+        ? { action: 'update', id: targetEditId, date: date, category: targetCat, amount: amount, memo: memo }
+        : { action: 'add', date: date, category: targetCat, amount: amount, memo: memo, months: months };
 
-      showLoading(true);
+      showLoading(true, '구글 시트 저장 중...');
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -1325,19 +1392,38 @@
         const result = await res.json();
         if (result.status !== 'ok') throw new Error(result.message || '저장 실패');
 
-        const wasEdit = Boolean(editingId);
+        if (targetEditId) {
+          const idx = expenses.findIndex(item => item.id === targetEditId);
+          if (idx !== -1) {
+            expenses[idx] = { id: targetEditId, date: date, category: targetCat, amount: amount, memo: memo };
+          }
+        } else if (months === 1) {
+          expenses.unshift({
+            id: 'temp_' + Date.now(),
+            date: date,
+            category: targetCat,
+            amount: amount,
+            memo: memo
+          });
+        }
+
         cancelEdit();
         currentMonth = date.slice(0, 7);
         updateMonthLabel();
+        saveCache();
+        renderSummary();
+        renderList();
+        showLoading(false);
 
-        await loadData();
-        if (wasEdit) {
+        if (targetEditId) {
           showToast('내역이 수정되었습니다.');
         } else if (months > 1) {
           showToast(`${months}개월 고정지출이 모두 등록되었습니다.`);
         } else {
           showToast('지출이 저장되었습니다.');
         }
+
+        loadData(true);
       } catch (err) {
         alert('처리 중 오류가 발생했습니다.\n' + err.message);
         showLoading(false);
@@ -1345,6 +1431,10 @@
     }
 
     function startEdit(id) {
+      if (String(id).startsWith('temp_')) {
+        showToast('잠시만요, 시트 동기화 완료 후 수정할 수 있습니다.');
+        return;
+      }
       const target = expenses.find(item => item.id === id);
       if (!target) return;
 
@@ -1385,9 +1475,13 @@
     }
 
     async function deleteExpense(id) {
+      if (String(id).startsWith('temp_')) {
+        showToast('잠시만요, 시트 동기화 완료 후 삭제할 수 있습니다.');
+        return;
+      }
       if (!confirm('이 지출 내역을 삭제할까요?')) return;
 
-      showLoading(true);
+      showLoading(true, '삭제 중...');
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -1398,8 +1492,14 @@
         if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
 
         if (editingId === id) cancelEdit();
-        await loadData();
+        expenses = expenses.filter(item => item.id !== id);
+        saveCache();
+        renderSummary();
+        renderList();
+        showLoading(false);
         showToast('내역이 삭제되었습니다.');
+
+        loadData(true);
       } catch (err) {
         alert('삭제 중 오류가 발생했습니다.\n' + err.message);
         showLoading(false);
