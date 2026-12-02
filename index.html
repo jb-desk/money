@@ -15,6 +15,8 @@
       --text: #191f28;
       --sub: #6b7684;
       --border: #e5e8eb;
+      --warn: #f59f00;
+      --warn-light: #fff8e6;
       --danger: #f04452;
       --danger-light: #ffeeee;
       --kakao: #fee500;
@@ -113,19 +115,80 @@
       margin: 0;
     }
 
-    /* 요약 영역 */
+    /* 요약 및 시각화 영역 */
     .total-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .total-label { font-size: 14px; color: var(--sub); font-weight: 600; }
-    .total-amount { font-size: 22px; font-weight: 800; }
+    .total-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
 
+    .total-label { font-size: 14px; color: var(--sub); font-weight: 600; }
+    .total-amount { font-size: 23px; font-weight: 800; }
+
+    .mom-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--sub);
+    }
+
+    .mom-badge.less { background: var(--primary-light); color: var(--primary); }
+    .mom-badge.more { background: var(--danger-light); color: var(--danger); }
+
+    /* 지출 비중 스택 바 */
+    .share-bar-wrap {
+      margin-top: 12px;
+    }
+
+    .share-bar {
+      display: flex;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+      gap: 2px;
+    }
+
+    .share-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .share-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* 카테고리별 진행률 카드 */
     .summary-list {
       display: flex;
       flex-direction: column;
@@ -139,17 +202,65 @@
       padding: 12px 14px;
     }
 
+    .summary-item.warn {
+      border-color: #ffe08a;
+      background: #fffdf7;
+    }
+
+    .summary-item.over {
+      border-color: #ffc9ce;
+      background: #fffafa;
+    }
+
     .summary-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .summary-cat-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .summary-cat { font-size: 15px; font-weight: 700; }
+
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .status-tag.warn { background: var(--warn-light); color: #b7791f; }
+    .status-tag.over { background: var(--danger-light); color: var(--danger); }
+
     .summary-remain { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .summary-remain.warn { color: #d97706; }
     .summary-remain.over { color: var(--danger); }
     .summary-remain.nolimit { color: var(--sub); font-weight: 600; font-size: 13px; }
+
+    /* 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e5e8eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.over { background: var(--danger); }
 
     .summary-sub {
       font-size: 12px;
@@ -466,15 +577,22 @@
       <button class="refresh-btn" onclick="loadData()">🔄 새로고침</button>
     </div>
 
-    <!-- 카테고리별 월 지출 및 잔여금액 -->
+    <!-- 카테고리별 월 지출 및 잔여금액 (2단계 시각화 적용) -->
     <div class="card">
       <div class="card-header">
         <h2 class="card-title">이번 달 카테고리별 현황</h2>
         <button class="kakao-btn" onclick="openShareModal()">💬 카톡 공유</button>
       </div>
       <div class="total-box">
-        <span class="total-label">월 총 지출 (카드)</span>
-        <span id="totalSpent" class="total-amount">0원</span>
+        <div class="total-top">
+          <span class="total-label">월 총 지출 (카드)</span>
+          <span id="totalSpent" class="total-amount">0원</span>
+        </div>
+        <div id="momBadge" class="mom-badge">전월 데이터 비교 중...</div>
+        <div id="shareBarWrap" class="share-bar-wrap" style="display:none;">
+          <div id="shareBar" class="share-bar"></div>
+          <div id="shareLegend" class="share-legend"></div>
+        </div>
       </div>
       <div id="summaryList" class="summary-list">
         <div class="empty-msg">데이터를 불러오는 중...</div>
@@ -558,6 +676,7 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
+    const CHART_COLORS = ['#3182f6', '#00c471', '#ff8a00', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
 
     let categories = []; // [{ name, limit }]
     let expenses = [];   // [{ id, date, category, amount, memo }]
@@ -571,7 +690,6 @@
       document.getElementById('dateInput').value = getTodayKST();
       updateMonthLabel();
 
-      // 금액 자동 콤마 포맷팅
       const amountInput = document.getElementById('amountInput');
       amountInput.addEventListener('input', (e) => {
         const raw = e.target.value.replace(/[^0-9]/g, '');
@@ -592,6 +710,12 @@
 
     function getCurrentMonthKST() {
       return getTodayKST().slice(0, 7);
+    }
+
+    function getPrevMonthStr(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 2, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
     function escapeHtml(str) {
@@ -710,15 +834,41 @@
     }
 
     // 해당 월 지출 내역 추출
-    function getMonthExpenses() {
-      return expenses.filter(item => String(item.date).startsWith(currentMonth));
+    function getMonthExpenses(ym = currentMonth) {
+      return expenses.filter(item => String(item.date).startsWith(ym));
     }
 
-    // 카테고리별 요약 렌더링
+    // 카테고리별 요약 + 시각화 렌더링
     function renderSummary() {
-      const monthExps = getMonthExpenses();
+      const monthExps = getMonthExpenses(currentMonth);
       const total = monthExps.reduce((sum, item) => sum + item.amount, 0);
       document.getElementById('totalSpent').textContent = formatWon(total);
+
+      // 1. 전월 대비 증감 계산
+      const prevMonth = getPrevMonthStr(currentMonth);
+      const prevExps = getMonthExpenses(prevMonth);
+      const prevTotal = prevExps.reduce((sum, item) => sum + item.amount, 0);
+      const momEl = document.getElementById('momBadge');
+
+      if (prevTotal === 0 && total === 0) {
+        momEl.className = 'mom-badge';
+        momEl.textContent = '전월 및 당월 지출 내역 없음';
+      } else if (prevTotal === 0) {
+        momEl.className = 'mom-badge';
+        momEl.textContent = '지난달 지출 기록 없음';
+      } else {
+        const diff = total - prevTotal;
+        if (diff < 0) {
+          momEl.className = 'mom-badge less';
+          momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(Math.abs(diff))} 덜 쓰는 중`;
+        } else if (diff > 0) {
+          momEl.className = 'mom-badge more';
+          momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(diff)} 더 썼어요`;
+        } else {
+          momEl.className = 'mom-badge';
+          momEl.textContent = `지난달(${formatWon(prevTotal)})과 지출 금액 동일`;
+        }
+      }
 
       const spentMap = {};
       monthExps.forEach(item => {
@@ -726,8 +876,57 @@
       });
 
       const knownNames = new Set(categories.map(c => c.name));
-      const container = document.getElementById('summaryList');
 
+      // 2. 카테고리별 지출 비중 스택 바
+      const shareBarWrap = document.getElementById('shareBarWrap');
+      const shareBar = document.getElementById('shareBar');
+      const shareLegend = document.getElementById('shareLegend');
+
+      if (total > 0) {
+        const segments = [];
+        categories.forEach((cat, idx) => {
+          const val = spentMap[cat.name] || 0;
+          if (val > 0) {
+            segments.push({
+              name: cat.name,
+              val,
+              pct: Math.round((val / total) * 100),
+              color: CHART_COLORS[idx % CHART_COLORS.length]
+            });
+          }
+        });
+
+        const otherVal = Object.entries(spentMap)
+          .filter(([name]) => !knownNames.has(name))
+          .reduce((sum, [, val]) => sum + val, 0);
+
+        if (otherVal > 0) {
+          segments.push({
+            name: '기타',
+            val: otherVal,
+            pct: Math.round((otherVal / total) * 100),
+            color: '#94a3b8'
+          });
+        }
+
+        shareBar.innerHTML = segments.map(seg => `
+          <div class="share-seg" style="width:${(seg.val / total) * 100}%; background:${seg.color};"></div>
+        `).join('');
+
+        shareLegend.innerHTML = segments.map(seg => `
+          <div class="legend-item">
+            <span class="legend-dot" style="background:${seg.color};"></span>
+            <span>${escapeHtml(seg.name)} ${seg.pct}%</span>
+          </div>
+        `).join('');
+
+        shareBarWrap.style.display = 'block';
+      } else {
+        shareBarWrap.style.display = 'none';
+      }
+
+      // 3. 카테고리별 한도 진행률 바 카드
+      const container = document.getElementById('summaryList');
       if (categories.length === 0) {
         container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>';
         return;
@@ -737,29 +936,54 @@
         const spent = spentMap[cat.name] || 0;
         const limit = cat.limit || 0;
         let remainHtml = '';
+        let subLeft = `사용 ${formatWon(spent)}`;
         let subRight = '';
+        let barHtml = '';
+        let stateClass = '';
+        let tagHtml = '';
 
         if (limit > 0) {
           const remain = limit - spent;
+          const pct = Math.round((spent / limit) * 100);
+          const barWidth = Math.min(pct, 100);
+
+          if (pct >= 100) {
+            stateClass = 'over';
+            tagHtml = `<span class="status-tag over">초과</span>`;
+          } else if (pct >= 80) {
+            stateClass = 'warn';
+            tagHtml = `<span class="status-tag warn">임박</span>`;
+          }
+
           if (remain >= 0) {
-            remainHtml = `<span class="summary-remain">${formatWon(remain)} 남음</span>`;
+            remainHtml = `<span class="summary-remain ${stateClass}">${formatWon(remain)} 남음</span>`;
           } else {
             remainHtml = `<span class="summary-remain over">${formatWon(Math.abs(remain))} 초과</span>`;
           }
+
+          subLeft = `사용 ${formatWon(spent)} (${pct}%)`;
           subRight = `한도 ${formatWon(limit)}`;
+          barHtml = `
+            <div class="progress-track">
+              <div class="progress-fill ${stateClass}" style="width:${barWidth}%;"></div>
+            </div>
+          `;
         } else {
           remainHtml = `<span class="summary-remain nolimit">한도 미설정</span>`;
-          subRight = '';
         }
 
         return `
-          <div class="summary-item">
+          <div class="summary-item ${stateClass}">
             <div class="summary-top">
-              <span class="summary-cat">${escapeHtml(cat.name)}</span>
+              <div class="summary-cat-wrap">
+                <span class="summary-cat">${escapeHtml(cat.name)}</span>
+                ${tagHtml}
+              </div>
               ${remainHtml}
             </div>
+            ${barHtml}
             <div class="summary-sub">
-              <span>사용 ${formatWon(spent)}</span>
+              <span>${subLeft}</span>
               <span>${subRight}</span>
             </div>
           </div>
@@ -786,7 +1010,7 @@
 
     // 지출 내역 리스트 렌더링
     function renderList() {
-      let list = getMonthExpenses();
+      let list = getMonthExpenses(currentMonth);
       if (activeFilter !== '전체') {
         list = list.filter(item => item.category === activeFilter);
       }
@@ -955,7 +1179,7 @@
       const checkedNames = Array.from(document.querySelectorAll('#shareChecks input:checked'))
         .map(el => el.value);
 
-      const monthExps = getMonthExpenses();
+      const monthExps = getMonthExpenses(currentMonth);
       const spentMap = {};
       monthExps.forEach(item => {
         spentMap[item.category] = (spentMap[item.category] || 0) + item.amount;
