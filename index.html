@@ -23,7 +23,10 @@
       --kakao-text: #191919;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
@@ -825,15 +828,14 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
     const CHART_COLORS = ['#3182f6', '#00c471', '#ff8a00', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
 
-    let categories = [];   // [{ name, limit }]
-    let fixedPresets = []; // [{ name, category, amount, months }]
-    let expenses = [];     // [{ id, date, category, amount, memo }]
+    let categories = [];
+    let fixedPresets = [];
+    let expenses = [];
     let currentMonth = getCurrentMonthKST();
     let selectedCategory = '';
     let activeFilter = '전체';
     let editingId = null;
 
-    // 초기 실행
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dateInput').value = getTodayKST();
       updateMonthLabel();
@@ -847,7 +849,6 @@
       loadData();
     });
 
-    // 날짜 유틸 (한국 시간 기준)
     function getTodayKST() {
       const now = new Date();
       const y = now.getFullYear();
@@ -882,12 +883,13 @@
     }
 
     function escapeHtml(str) {
+      const amp = String.fromCharCode(38);
       return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .split(amp).join(amp + 'amp;')
+        .split('<').join(amp + 'lt;')
+        .split('>').join(amp + 'gt;')
+        .split('"').join(amp + 'quot;')
+        .split("'").join(amp + '#39;');
     }
 
     function formatWon(num) {
@@ -907,7 +909,6 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    // 월 이동
     function changeMonth(delta) {
       const [y, m] = currentMonth.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
@@ -922,7 +923,6 @@
       document.getElementById('monthLabel').textContent = `${y}년 ${Number(m)}월`;
     }
 
-    // 구글 시트 데이터 로드
     async function loadData() {
       showLoading(true);
       try {
@@ -950,7 +950,6 @@
       }
     }
 
-    // 고정지출 원클릭 프리셋 렌더링
     function renderFixedPresets() {
       const box = document.getElementById('presetBox');
       const container = document.getElementById('presetScroll');
@@ -988,7 +987,6 @@
       showToast(`'${item.name}' 입력됨 · 개월수 확인 후 저장하세요.`);
     }
 
-    // 개월수 선택 제어
     function setMonths(m) {
       const val = Math.max(1, Math.min(60, Number(m) || 1));
       document.getElementById('monthsInput').value = val;
@@ -1027,7 +1025,6 @@
       submitBtn.textContent = `${m}개월 고정지출 저장`;
     }
 
-    // 입력 폼 카테고리 버튼 렌더링
     function renderCategoryPills() {
       const container = document.getElementById('categoryPills');
       if (categories.length === 0) {
@@ -1054,7 +1051,6 @@
       renderCategoryPills();
     }
 
-    // 내역 필터 버튼 렌더링
     function renderFilterPills() {
       const container = document.getElementById('filterScroll');
       const names = ['전체', ...categories.map(c => c.name)];
@@ -1075,18 +1071,15 @@
       renderList();
     }
 
-    // 해당 월 지출 내역 추출
     function getMonthExpenses(ym = currentMonth) {
       return expenses.filter(item => String(item.date).startsWith(ym));
     }
 
-    // 카테고리별 요약 + 시각화 렌더링
     function renderSummary() {
       const monthExps = getMonthExpenses(currentMonth);
       const total = monthExps.reduce((sum, item) => sum + item.amount, 0);
       document.getElementById('totalSpent').textContent = formatWon(total);
 
-      // 전월 대비 증감 계산
       const prevMonth = getPrevMonthStr(currentMonth);
       const prevExps = getMonthExpenses(prevMonth);
       const prevTotal = prevExps.reduce((sum, item) => sum + item.amount, 0);
@@ -1119,7 +1112,6 @@
 
       const knownNames = new Set(categories.map(c => c.name));
 
-      // 카테고리별 지출 비중 스택 바
       const shareBarWrap = document.getElementById('shareBarWrap');
       const shareBar = document.getElementById('shareBar');
       const shareLegend = document.getElementById('shareLegend');
@@ -1167,7 +1159,6 @@
         shareBarWrap.style.display = 'none';
       }
 
-      // 카테고리별 한도 진행률 바 카드
       const container = document.getElementById('summaryList');
       if (categories.length === 0) {
         container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>';
@@ -1250,7 +1241,6 @@
       container.innerHTML = html;
     }
 
-    // 지출 내역 리스트 렌더링
     function renderList() {
       let list = getMonthExpenses(currentMonth);
       if (activeFilter !== '전체') {
@@ -1293,7 +1283,6 @@
       }).join('');
     }
 
-    // 저장 / 수정 전송
     async function handleSubmit(e) {
       e.preventDefault();
       if (!selectedCategory) {
@@ -1345,7 +1334,6 @@
       }
     }
 
-    // 수정 모드 진입
     function startEdit(id) {
       const target = expenses.find(item => item.id === id);
       if (!target) return;
@@ -1386,7 +1374,6 @@
       renderCategoryPills();
     }
 
-    // 삭제
     async function deleteExpense(id) {
       if (!confirm('이 지출 내역을 삭제할까요?')) return;
 
@@ -1409,7 +1396,6 @@
       }
     }
 
-    // 카카오톡 공유 기능 (카테고리 요약 + 최근 5일치 내역)
     function openShareModal() {
       const container = document.getElementById('shareChecks');
       container.innerHTML = categories.map(cat => `
@@ -1465,7 +1451,6 @@
         }
       });
 
-      // 최근 5일치 지출 내역 추가 (체크된 카테고리 기준)
       if (includeDetails) {
         const selectedSet = new Set(checkedNames);
         const catExps = monthExps.filter(item => selectedSet.has(item.category));
