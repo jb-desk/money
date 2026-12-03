@@ -62,12 +62,13 @@
       border-radius: 16px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      gap: 8px;
     }
 
     .month-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .month-btn {
@@ -85,21 +86,29 @@
     }
 
     .month-label {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      min-width: 108px;
+      min-width: 102px;
       text-align: center;
     }
 
-    .refresh-btn {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .refresh-btn,
+    .lock-btn {
       border: none;
       background: var(--bg);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* 카드 공통 */
@@ -338,7 +347,8 @@
 
     input[type="date"],
     input[type="text"],
-    input[type="number"] {
+    input[type="number"],
+    input[type="password"] {
       width: 100%;
       height: 44px;
       padding: 0 12px;
@@ -449,6 +459,11 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .cancel-btn {
@@ -650,6 +665,57 @@
       margin-bottom: 12px;
     }
 
+    /* 비밀번호 잠금 오버레이 */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+    }
+
+    .auth-overlay.show { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .auth-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .auth-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .auth-desc {
+      font-size: 13px;
+      color: var(--sub);
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+
+    .auth-error {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+      margin: 8px 0 10px;
+      text-align: left;
+    }
+
     /* 로딩 & 토스트 */
     .loading-overlay {
       position: fixed;
@@ -696,7 +762,10 @@
         <div id="monthLabel" class="month-label">2026년 12월</div>
         <button class="month-btn" onclick="changeMonth(1)" aria-label="다음 달">▶</button>
       </div>
-      <button class="refresh-btn" onclick="loadData()">🔄 새로고침</button>
+      <div class="header-actions">
+        <button class="refresh-btn" onclick="loadData()">🔄 새로고침</button>
+        <button class="lock-btn" onclick="lockApp()" title="잠금 / 비밀번호 해제" aria-label="잠금">🔒</button>
+      </div>
     </div>
 
     <!-- 카테고리별 월 지출 및 잔여금액 -->
@@ -831,12 +900,34 @@
     </div>
   </div>
 
+  <!-- 비밀번호 잠금 화면 -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-icon">🔒</div>
+      <h2 class="auth-title">내 가계부 잠금</h2>
+      <p class="auth-desc">처음 접속한 기기에서는 비밀번호 확인이 필요합니다.<br />인증 후에는 이 기기에서 자동 유지됩니다.</p>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <input
+          type="password"
+          id="authPwInput"
+          placeholder="비밀번호 입력"
+          autocomplete="current-password"
+          required
+        />
+        <div id="authErrorMsg" class="auth-error"></div>
+        <button type="submit" id="authSubmitBtn" class="submit-btn" style="width:100%;">잠금 해제</button>
+      </form>
+    </div>
+  </div>
+
   <div id="loading" class="loading-overlay">구글 시트 동기화 중...</div>
   <div id="toast" class="toast"></div>
-<script>
+
+  <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
     const CHART_COLORS = ['#3182f6', '#00c471', '#ff8a00', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
     const CACHE_KEY = 'my_ledger_cache_v1';
+    const PW_KEY = 'my_ledger_pw_v1';
 
     let categories = [];
     let fixedPresets = [];
@@ -857,6 +948,13 @@
         e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
       });
 
+      const savedPw = getSavedPassword();
+      if (!savedPw) {
+        clearCache();
+        showAuthOverlay('');
+        return;
+      }
+
       const hasCache = loadCache();
       if (hasCache) {
         if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
@@ -872,6 +970,122 @@
 
       loadData(hasCache);
     });
+
+    function getSavedPassword() {
+      try {
+        return localStorage.getItem(PW_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function savePassword(pw) {
+      try {
+        localStorage.setItem(PW_KEY, pw);
+      } catch (e) {}
+    }
+
+    function clearPassword() {
+      try {
+        localStorage.removeItem(PW_KEY);
+      } catch (e) {}
+    }
+
+    function clearCache() {
+      try {
+        localStorage.removeItem(CACHE_KEY);
+      } catch (e) {}
+    }
+
+    function showAuthOverlay(errorMsg = '') {
+      const overlay = document.getElementById('authOverlay');
+      const input = document.getElementById('authPwInput');
+      const errEl = document.getElementById('authErrorMsg');
+      errEl.textContent = errorMsg;
+      input.value = '';
+      overlay.classList.add('show');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function hideAuthOverlay() {
+      document.getElementById('authOverlay').classList.remove('show');
+      document.getElementById('authErrorMsg').textContent = '';
+    }
+
+    function handleAuthError(message) {
+      clearPassword();
+      clearCache();
+      categories = [];
+      fixedPresets = [];
+      expenses = [];
+      hasRenderedOnce = false;
+      document.getElementById('summaryList').innerHTML = '<div class="empty-msg">잠금 해제 후 확인할 수 있습니다.</div>';
+      document.getElementById('expenseList').innerHTML = '';
+      document.getElementById('totalSpent').textContent = '0원';
+      showAuthOverlay(message || '비밀번호가 올바르지 않습니다.');
+    }
+
+    function lockApp() {
+      if (!confirm('이 기기의 자동 로그인을 해제하고 가계부를 잠글까요?')) return;
+      handleAuthError('');
+      showToast('가계부가 잠겼습니다.');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('authPwInput');
+      const btn = document.getElementById('authSubmitBtn');
+      const errEl = document.getElementById('authErrorMsg');
+      const pw = input.value;
+
+      if (!pw) {
+        errEl.textContent = '비밀번호를 입력해 주세요.';
+        return;
+      }
+
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '확인 중...';
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?pw=${encodeURIComponent(pw)}`);
+        const data = await res.json();
+
+        if (data.authError || data.status !== 'ok') {
+          errEl.textContent = data.message || '비밀번호가 올바르지 않습니다.';
+          input.select();
+          return;
+        }
+
+        savePassword(pw);
+        applyLoadedData(data);
+        hideAuthOverlay();
+        showToast('인증되었습니다.');
+      } catch (err) {
+        errEl.textContent = '연결 오류: 잠시 후 다시 시도해 주세요.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '잠금 해제';
+      }
+    }
+
+    function applyLoadedData(data) {
+      categories = data.categories || [];
+      fixedPresets = data.fixedPresets || [];
+      expenses = data.expenses || [];
+      saveCache();
+
+      if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
+        selectedCategory = categories.length > 0 ? categories[0].name : '';
+      }
+
+      renderFixedPresets();
+      renderCategoryPills();
+      renderFilterPills();
+      renderSummary();
+      renderList();
+      hasRenderedOnce = true;
+    }
 
     function saveCache() {
       try {
@@ -985,30 +1199,27 @@
     }
 
     async function loadData(isBackground = false) {
+      const pw = getSavedPassword();
+      if (!pw) {
+        showAuthOverlay('');
+        return;
+      }
+
       const useOverlay = !isBackground && !hasRenderedOnce;
       if (useOverlay) showLoading(true, '구글 시트 동기화 중...');
       setSyncButtonState(true);
 
       try {
-        const res = await fetch(SCRIPT_URL);
+        const res = await fetch(`${SCRIPT_URL}?pw=${encodeURIComponent(pw)}`);
         const data = await res.json();
+
+        if (data.authError) {
+          handleAuthError(data.message);
+          return;
+        }
         if (data.status !== 'ok') throw new Error(data.message || '불러오기 실패');
 
-        categories = data.categories || [];
-        fixedPresets = data.fixedPresets || [];
-        expenses = data.expenses || [];
-        saveCache();
-
-        if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
-          selectedCategory = categories.length > 0 ? categories[0].name : '';
-        }
-
-        renderFixedPresets();
-        renderCategoryPills();
-        renderFilterPills();
-        renderSummary();
-        renderList();
-        hasRenderedOnce = true;
+        applyLoadedData(data);
 
         if (!isBackground && !useOverlay) {
           showToast('최신 내역으로 동기화되었습니다.');
@@ -1360,6 +1571,12 @@
 
     async function handleSubmit(e) {
       e.preventDefault();
+      const pw = getSavedPassword();
+      if (!pw) {
+        showAuthOverlay('다시 로그인해 주세요.');
+        return;
+      }
+
       if (!selectedCategory) {
         alert('카테고리를 선택해 주세요.');
         return;
@@ -1379,8 +1596,8 @@
       const targetEditId = editingId;
       const targetCat = selectedCategory;
       const payload = targetEditId
-        ? { action: 'update', id: targetEditId, date: date, category: targetCat, amount: amount, memo: memo }
-        : { action: 'add', date: date, category: targetCat, amount: amount, memo: memo, months: months };
+        ? { action: 'update', id: targetEditId, date: date, category: targetCat, amount: amount, memo: memo, pw: pw }
+        : { action: 'add', date: date, category: targetCat, amount: amount, memo: memo, months: months, pw: pw };
 
       showLoading(true, '구글 시트 저장 중...');
       try {
@@ -1390,6 +1607,12 @@
           body: JSON.stringify(payload)
         });
         const result = await res.json();
+
+        if (result.authError) {
+          showLoading(false);
+          handleAuthError(result.message);
+          return;
+        }
         if (result.status !== 'ok') throw new Error(result.message || '저장 실패');
 
         if (targetEditId) {
@@ -1475,6 +1698,11 @@
     }
 
     async function deleteExpense(id) {
+      const pw = getSavedPassword();
+      if (!pw) {
+        showAuthOverlay('다시 로그인해 주세요.');
+        return;
+      }
       if (String(id).startsWith('temp_')) {
         showToast('잠시만요, 시트 동기화 완료 후 삭제할 수 있습니다.');
         return;
@@ -1486,9 +1714,15 @@
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', id: id })
+          body: JSON.stringify({ action: 'delete', id: id, pw: pw })
         });
         const result = await res.json();
+
+        if (result.authError) {
+          showLoading(false);
+          handleAuthError(result.message);
+          return;
+        }
         if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
 
         if (editingId === id) cancelEdit();
