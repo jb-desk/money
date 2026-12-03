@@ -1200,6 +1200,10 @@
     let calcJustEvaluated = false;
     let calcExprText = '';
 
+    // 모달 뒤로가기(History) 제어 상태
+    let modalHistoryDepth = 0;
+    let ignoringPopCount = 0;
+
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dateInput').value = getTodayKST();
       updateMonthLabel();
@@ -1208,6 +1212,24 @@
       enableSheetSwipeToClose(document.getElementById('expenseModalSheet'), () => closeExpenseModal());
       enableSheetSwipeToClose(document.getElementById('calcModalSheet'), () => closeCalcModal());
       enableSheetSwipeToClose(document.getElementById('shareModalSheet'), () => closeShareModal());
+
+      // 모바일/브라우저 뒤로가기 누를 때 열려 있는 모달만 닫기
+      window.addEventListener('popstate', () => {
+        if (ignoringPopCount > 0) {
+          ignoringPopCount--;
+          return;
+        }
+        if (modalHistoryDepth > 0) {
+          modalHistoryDepth--;
+        }
+        if (document.getElementById('calcModal').classList.contains('open')) {
+          closeCalcModal(null, true);
+        } else if (document.getElementById('expenseModal').classList.contains('open')) {
+          closeExpenseModal(null, true);
+        } else if (document.getElementById('shareModal').classList.contains('open')) {
+          closeShareModal(null, true);
+        }
+      });
 
       const amountInput = document.getElementById('amountInput');
       amountInput.addEventListener('input', (e) => {
@@ -1286,6 +1308,19 @@
 
       loadData(hasCache);
     });
+
+    function pushModalHistory() {
+      modalHistoryDepth++;
+      history.pushState({ ledgerModalDepth: modalHistoryDepth }, '');
+    }
+
+    function popModalHistory() {
+      if (modalHistoryDepth > 0) {
+        modalHistoryDepth--;
+        ignoringPopCount++;
+        history.back();
+      }
+    }
 
     /* ================= 바텀시트 아래로 스와이프 닫기 ================= */
     function resetSheetTransform(sheetEl) {
@@ -1520,6 +1555,7 @@
     }
 
     function openCalcModal() {
+      const modal = document.getElementById('calcModal');
       const existingRaw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
       calcTokens = [];
       calcCurrent = existingRaw ? String(Number(existingRaw)) : '0';
@@ -1527,15 +1563,23 @@
       calcExprText = '';
       updateCalcUI();
       resetSheetTransform(document.getElementById('calcModalSheet'));
-      document.getElementById('calcModal').classList.add('open');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
       syncBodyScroll();
     }
 
-    function closeCalcModal(e) {
-      if (e && e.target !== document.getElementById('calcModal')) return;
-      document.getElementById('calcModal').classList.remove('open');
+    function closeCalcModal(e, fromPopState = false) {
+      const modal = document.getElementById('calcModal');
+      if (e && e.target !== modal) return;
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
       resetSheetTransform(document.getElementById('calcModalSheet'));
       syncBodyScroll();
+      if (!fromPopState) {
+        popModalHistory();
+      }
     }
 
     function calcClear() {
@@ -1952,21 +1996,30 @@
     }
 
     function openExpenseModal() {
+      const modal = document.getElementById('expenseModal');
       resetExpenseForm();
       const sheetEl = document.getElementById('expenseModalSheet');
       resetSheetTransform(sheetEl);
       sheetEl.scrollTop = 0;
-      document.getElementById('expenseModal').classList.add('open');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
       syncBodyScroll();
     }
 
-    function closeExpenseModal(e) {
-      if (e && e.target !== document.getElementById('expenseModal')) return;
-      closeCalcModal();
-      document.getElementById('expenseModal').classList.remove('open');
+    function closeExpenseModal(e, fromPopState = false) {
+      const modal = document.getElementById('expenseModal');
+      if (e && e.target !== modal) return;
+      closeCalcModal(null, fromPopState);
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
       resetSheetTransform(document.getElementById('expenseModalSheet'));
       resetExpenseForm();
       syncBodyScroll();
+      if (!fromPopState) {
+        popModalHistory();
+      }
     }
 
     function renderFixedPresets() {
@@ -2427,7 +2480,12 @@
 
       renderFixedPresets();
       renderCategoryPills();
-      document.getElementById('expenseModal').classList.add('open');
+
+      const modal = document.getElementById('expenseModal');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
       syncBodyScroll();
     }
 
@@ -2487,15 +2545,25 @@
       const sheetEl = document.getElementById('shareModalSheet');
       resetSheetTransform(sheetEl);
       sheetEl.scrollTop = 0;
-      document.getElementById('shareModal').classList.add('open');
+
+      const modal = document.getElementById('shareModal');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
       syncBodyScroll();
     }
 
-    function closeShareModal(e) {
-      if (e && e.target !== document.getElementById('shareModal')) return;
-      document.getElementById('shareModal').classList.remove('open');
+    function closeShareModal(e, fromPopState = false) {
+      const modal = document.getElementById('shareModal');
+      if (e && e.target !== modal) return;
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
       resetSheetTransform(document.getElementById('shareModalSheet'));
       syncBodyScroll();
+      if (!fromPopState) {
+        popModalHistory();
+      }
     }
 
     function updateSharePreview() {
