@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "내 가계부",
-  "short_name": "내 가계부",
+  "name": "토토의 지갑사정",
+  "short_name": "토토의 지갑사정",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
