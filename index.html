@@ -43,7 +43,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 48px;
+      padding-bottom: 92px;
     }
 
     .container {
@@ -118,10 +118,6 @@
       padding: 16px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .card.editing {
-      border: 2px solid var(--primary);
     }
 
     .card-header {
@@ -476,7 +472,32 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      display: none;
+    }
+
+    /* 플로팅 지출 입력 버튼 */
+    .fab-btn {
+      position: fixed;
+      right: max(18px, calc(50% - 242px));
+      bottom: 22px;
+      height: 50px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(49, 130, 246, 0.36);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 90;
+      transition: transform 0.15s ease;
+    }
+
+    .fab-btn:active {
+      transform: scale(0.96);
     }
 
     /* 지출 내역 리스트 */
@@ -580,7 +601,7 @@
       padding: 28px 0;
     }
 
-    /* 모달 (카톡 공유) */
+    /* 모달 공통 (지출 입력 / 카톡 공유) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -599,8 +620,12 @@
       background: #fff;
       border-radius: 20px 20px 0 0;
       padding: 20px 18px 26px;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
+    }
+
+    .modal-sheet.editing {
+      border-top: 4px solid var(--primary);
     }
 
     .modal-header {
@@ -734,7 +759,7 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(25, 31, 40, 0.92);
@@ -790,10 +815,26 @@
       </div>
     </div>
 
-    <!-- 지출 입력 / 수정 카드 -->
-    <div id="formCard" class="card">
+    <!-- 지출 내역 조회 -->
+    <div class="card">
       <div class="card-header">
-        <h2 id="formTitle" class="card-title">지출 입력</h2>
+        <h2 class="card-title">지출 내역</h2>
+        <span id="listCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
+      </div>
+      <div id="filterScroll" class="filter-scroll"></div>
+      <div id="expenseList" class="expense-list"></div>
+    </div>
+  </div>
+
+  <!-- 우측 하단 지출 입력 플로팅 버튼 -->
+  <button type="button" class="fab-btn" onclick="openExpenseModal()">＋ 지출 입력</button>
+
+  <!-- 지출 입력 / 수정 바텀시트 모달 -->
+  <div id="expenseModal" class="modal-backdrop" onclick="closeExpenseModal(event)">
+    <div id="expenseModalSheet" class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="formTitle" class="modal-title">지출 입력</h3>
+        <button type="button" class="modal-close" onclick="closeExpenseModal()">✕</button>
       </div>
 
       <!-- 고정지출 원클릭 프리셋 -->
@@ -861,20 +902,10 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" id="cancelEditBtn" class="cancel-btn" onclick="cancelEdit()">취소</button>
+          <button type="button" id="cancelEditBtn" class="cancel-btn" onclick="closeExpenseModal()">닫기</button>
           <button type="submit" id="submitBtn" class="submit-btn">지출 저장</button>
         </div>
       </form>
-    </div>
-
-    <!-- 지출 내역 조회 -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">지출 내역</h2>
-        <span id="listCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
-      </div>
-      <div id="filterScroll" class="filter-scroll"></div>
-      <div id="expenseList" class="expense-list"></div>
     </div>
   </div>
 
@@ -894,7 +925,7 @@
       </div>
       <textarea id="sharePreview" class="share-preview" readonly></textarea>
       <div class="btn-row">
-        <button type="button" class="cancel-btn" style="display:block; width:110px;" onclick="copyShareText()">텍스트 복사</button>
+        <button type="button" class="cancel-btn" style="width:110px;" onclick="copyShareText()">텍스트 복사</button>
         <button type="button" class="submit-btn" style="background:var(--kakao); color:var(--kakao-text);" onclick="shareToKakao()">카카오톡 공유</button>
       </div>
     </div>
@@ -948,6 +979,16 @@
         e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
       });
 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (document.getElementById('expenseModal').classList.contains('open')) {
+            closeExpenseModal();
+          } else if (document.getElementById('shareModal').classList.contains('open')) {
+            closeShareModal();
+          }
+        }
+      });
+
       const savedPw = getSavedPassword();
       if (!savedPw) {
         clearCache();
@@ -970,6 +1011,12 @@
 
       loadData(hasCache);
     });
+
+    function syncBodyScroll() {
+      const expenseOpen = document.getElementById('expenseModal').classList.contains('open');
+      const shareOpen = document.getElementById('shareModal').classList.contains('open');
+      document.body.style.overflow = (expenseOpen || shareOpen) ? 'hidden' : '';
+    }
 
     function getSavedPassword() {
       try {
@@ -1013,6 +1060,8 @@
     }
 
     function handleAuthError(message) {
+      closeExpenseModal();
+      closeShareModal();
       clearPassword();
       clearCache();
       categories = [];
@@ -1234,6 +1283,39 @@
         setSyncButtonState(false);
         if (useOverlay) showLoading(false);
       }
+    }
+
+    function resetExpenseForm() {
+      editingId = null;
+      document.getElementById('amountInput').value = '';
+      document.getElementById('memoInput').value = '';
+      document.getElementById('dateInput').value = getTodayKST();
+
+      document.getElementById('formTitle').textContent = '지출 입력';
+      document.getElementById('submitBtn').textContent = '지출 저장';
+      document.getElementById('cancelEditBtn').textContent = '닫기';
+      document.getElementById('monthsRowWrap').style.display = 'block';
+      document.getElementById('expenseModalSheet').classList.remove('editing');
+      setMonths(1);
+
+      if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) {
+        selectedCategory = categories[0].name;
+      }
+      renderFixedPresets();
+      renderCategoryPills();
+    }
+
+    function openExpenseModal() {
+      resetExpenseForm();
+      document.getElementById('expenseModal').classList.add('open');
+      syncBodyScroll();
+    }
+
+    function closeExpenseModal(e) {
+      if (e && e.target !== document.getElementById('expenseModal')) return;
+      document.getElementById('expenseModal').classList.remove('open');
+      resetExpenseForm();
+      syncBodyScroll();
     }
 
     function renderFixedPresets() {
@@ -1630,7 +1712,7 @@
           });
         }
 
-        cancelEdit();
+        closeExpenseModal();
         currentMonth = date.slice(0, 7);
         updateMonthLabel();
         saveCache();
@@ -1669,32 +1751,14 @@
 
       document.getElementById('formTitle').textContent = '지출 내역 수정 중';
       document.getElementById('submitBtn').textContent = '수정 완료';
-      document.getElementById('cancelEditBtn').style.display = 'block';
+      document.getElementById('cancelEditBtn').textContent = '취소';
       document.getElementById('monthsRowWrap').style.display = 'none';
-      document.getElementById('formCard').classList.add('editing');
+      document.getElementById('expenseModalSheet').classList.add('editing');
 
       renderFixedPresets();
       renderCategoryPills();
-      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function cancelEdit() {
-      editingId = null;
-      document.getElementById('amountInput').value = '';
-      document.getElementById('memoInput').value = '';
-      document.getElementById('dateInput').value = getTodayKST();
-
-      document.getElementById('formTitle').textContent = '지출 입력';
-      document.getElementById('cancelEditBtn').style.display = 'none';
-      document.getElementById('monthsRowWrap').style.display = 'block';
-      document.getElementById('formCard').classList.remove('editing');
-      setMonths(1);
-
-      if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) {
-        selectedCategory = categories[0].name;
-      }
-      renderFixedPresets();
-      renderCategoryPills();
+      document.getElementById('expenseModal').classList.add('open');
+      syncBodyScroll();
     }
 
     async function deleteExpense(id) {
@@ -1725,7 +1789,7 @@
         }
         if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
 
-        if (editingId === id) cancelEdit();
+        if (editingId === id) closeExpenseModal();
         expenses = expenses.filter(item => item.id !== id);
         saveCache();
         renderSummary();
@@ -1751,11 +1815,13 @@
 
       updateSharePreview();
       document.getElementById('shareModal').classList.add('open');
+      syncBodyScroll();
     }
 
     function closeShareModal(e) {
       if (e && e.target !== document.getElementById('shareModal')) return;
       document.getElementById('shareModal').classList.remove('open');
+      syncBodyScroll();
     }
 
     function updateSharePreview() {
