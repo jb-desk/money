@@ -9,22 +9,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="토토의 지갑사정" />
   <link rel="manifest" href="./manifest.json" />
+  <link id="appIcon" rel="icon" type="image/png" sizes="192x192" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <title>토토의 지갑사정</title>
-  <link id="appIcon" rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
   <script>
-    (function() {
-      var iconUrl = document.getElementById('appIcon').href;
-      var apple = document.createElement('link');
-      apple.rel = 'apple-touch-icon';
-      apple.href = iconUrl;
-      document.head.appendChild(apple);
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('./sw.js').catch(function() {});
-        });
-      }
-    })();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
   </script>
   <style>
     :root {
@@ -39,6 +32,8 @@
       --warn-light: #fff8e6;
       --danger: #f04452;
       --danger-light: #ffeeee;
+      --success: #00b86b;
+      --success-light: #e6f9f0;
       --kakao: #fee500;
       --kakao-text: #191919;
     }
@@ -136,17 +131,55 @@
       animation: monthSlidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* 상단 헤더 */
+    /* 상단 헤더 & 메인 탭 스위처 */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--card);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 16px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       gap: 8px;
+    }
+
+    .main-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .main-tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
     .month-nav {
@@ -156,12 +189,12 @@
     }
 
     .month-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -170,9 +203,9 @@
     }
 
     .month-label {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      min-width: 102px;
+      min-width: 98px;
       text-align: center;
     }
 
@@ -208,6 +241,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .card-title {
@@ -386,6 +420,198 @@
       cursor: pointer;
     }
 
+    /* ================= 적금 탭 전용 스타일 ================= */
+    .saving-add-btn {
+      border: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .saving-account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .saving-card {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: opacity 0.2s ease;
+    }
+
+    .saving-card.paused {
+      background: #f5f6f8;
+      border-color: #dce0e5;
+      opacity: 0.78;
+    }
+
+    .saving-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .saving-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .saving-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .saving-status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .saving-status-badge.active {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .saving-status-badge.paused {
+      background: #e5e8eb;
+      color: var(--sub);
+    }
+
+    .saving-auto-info {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .saving-balance-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .saving-balance-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .saving-balance-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .saving-card.paused .saving-balance-val {
+      color: var(--text);
+    }
+
+    .saving-card-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .sav-btn {
+      height: 36px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .sav-btn.tx {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .sav-btn.pause {
+      color: #d97706;
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+
+    .sav-btn.resume {
+      color: var(--success);
+      border-color: #bbf7d0;
+      background: var(--success-light);
+    }
+
+    .tx-type-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .tx-type-badge.auto {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tx-type-badge.deposit {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .tx-type-badge.withdraw {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .tx-amount.plus {
+      color: var(--primary);
+    }
+
+    .tx-amount.minus {
+      color: var(--danger);
+    }
+
+    .segment-toggle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
     /* 고정지출 원클릭 프리셋 바 */
     .preset-box {
       background: #f8fafc;
@@ -449,7 +675,8 @@
     input[type="date"],
     input[type="text"],
     input[type="number"],
-    input[type="password"] {
+    input[type="password"],
+    select {
       width: 100%;
       height: 44px;
       padding: 0 12px;
@@ -461,7 +688,7 @@
       outline: none;
     }
 
-    input:focus { border-color: var(--primary); }
+    input:focus, select:focus { border-color: var(--primary); }
 
     .category-row-wrap {
       display: flex;
@@ -611,7 +838,7 @@
       cursor: pointer;
     }
 
-    /* 플로팅 지출 입력 버튼 */
+    /* 플로팅 입력 버튼 */
     .fab-btn {
       position: fixed;
       right: max(18px, calc(50% - 242px));
@@ -748,7 +975,7 @@
       padding: 28px 0;
     }
 
-    /* 모달 공통 (지출 입력 / 카톡 공유 / 계산기) */
+    /* 모달 공통 (지출 입력 / 적금 / 카톡 공유 / 계산기) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1140,53 +1367,85 @@
       </div>
     </div>
 
-    <!-- 상단 월 이동 헤더 -->
+    <!-- 상단 탭 전환 & 잠금 헤더 -->
     <div class="header">
-      <div class="month-nav">
-        <button class="month-btn" onclick="changeMonth(-1)" aria-label="이전 달">◀</button>
-        <div id="monthLabel" class="month-label">2026년 12월</div>
-        <button class="month-btn" onclick="changeMonth(1)" aria-label="다음 달">▶</button>
+      <div class="main-tabs" role="tablist">
+        <button type="button" id="tabBtnExpense" class="main-tab-btn active" onclick="switchMainTab('expense')">💸 가계부</button>
+        <button type="button" id="tabBtnSaving" class="main-tab-btn" onclick="switchMainTab('saving')">🏦 적금</button>
       </div>
       <div class="header-actions">
         <button class="lock-btn" onclick="lockApp()" title="잠금 / 비밀번호 해제" aria-label="잠금">🔒</button>
       </div>
     </div>
 
-    <!-- 카테고리별 월 지출 및 잔여금액 -->
-    <div id="summaryCard" class="card">
-      <div class="card-header">
-        <h2 class="card-title">이번 달 카테고리별 현황</h2>
+    <!-- ================= [탭 1] 기존 가계부 화면 ================= -->
+    <div id="expenseTabView">
+      <div class="month-bar">
+        <div class="month-nav">
+          <button class="month-btn" onclick="changeMonth(-1)" aria-label="이전 달">◀</button>
+          <div id="monthLabel" class="month-label">2026년 12월</div>
+          <button class="month-btn" onclick="changeMonth(1)" aria-label="다음 달">▶</button>
+        </div>
         <button class="kakao-btn" onclick="openShareModal()">💬 카톡 공유</button>
       </div>
-      <div class="total-box">
-        <div class="total-top">
-          <span class="total-label">월 총 지출 (카드)</span>
-          <span id="totalSpent" class="total-amount">0원</span>
+
+      <!-- 카테고리별 월 지출 및 잔여금액 -->
+      <div id="summaryCard" class="card">
+        <div class="card-header">
+          <h2 class="card-title">이번 달 카테고리별 현황</h2>
         </div>
-        <div id="momBadge" class="mom-badge">전월 데이터 비교 중...</div>
-        <div id="shareBarWrap" class="share-bar-wrap" style="display:none;">
-          <div id="shareBar" class="share-bar"></div>
-          <div id="shareLegend" class="share-legend"></div>
+        <div class="total-box">
+          <div class="total-top">
+            <span class="total-label">월 총 지출 (카드)</span>
+            <span id="totalSpent" class="total-amount">0원</span>
+          </div>
+          <div id="momBadge" class="mom-badge">전월 데이터 비교 중...</div>
+          <div id="shareBarWrap" class="share-bar-wrap" style="display:none;">
+            <div id="shareBar" class="share-bar"></div>
+            <div id="shareLegend" class="share-legend"></div>
+          </div>
+        </div>
+        <div id="summaryList" class="summary-list">
+          <div class="empty-msg">데이터를 불러오는 중...</div>
         </div>
       </div>
-      <div id="summaryList" class="summary-list">
-        <div class="empty-msg">데이터를 불러오는 중...</div>
+
+      <!-- 지출 내역 조회 -->
+      <div id="listCard" class="card">
+        <div class="card-header">
+          <h2 class="card-title">지출 내역</h2>
+          <span id="listCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
+        </div>
+        <div id="filterScroll" class="filter-scroll"></div>
+        <div id="expenseList" class="expense-list"></div>
       </div>
     </div>
 
-    <!-- 지출 내역 조회 -->
-    <div id="listCard" class="card">
-      <div class="card-header">
-        <h2 class="card-title">지출 내역</h2>
-        <span id="listCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
+    <!-- ================= [탭 2] 독립 적금 화면 ================= -->
+    <div id="savingTabView" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">내 적금 목록 (개별 잔액)</h2>
+          <button type="button" class="saving-add-btn" onclick="openSavingAccountModal()">＋ 적금 추가</button>
+        </div>
+        <div id="savingAccountList" class="saving-account-list">
+          <div class="empty-msg">적금 정보를 불러오는 중...</div>
+        </div>
       </div>
-      <div id="filterScroll" class="filter-scroll"></div>
-      <div id="expenseList" class="expense-list"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">적금 입출금 · 자동이체 내역</h2>
+          <span id="savingTxCount" style="font-size: 13px; color: var(--sub); font-weight: 600;">0건</span>
+        </div>
+        <div id="savingFilterScroll" class="filter-scroll"></div>
+        <div id="savingTxList" class="expense-list"></div>
+      </div>
     </div>
   </div>
 
-  <!-- 우측 하단 지출 입력 플로팅 버튼 -->
-  <button type="button" class="fab-btn" onclick="openExpenseModal()">＋ 지출 입력</button>
+  <!-- 우측 하단 플로팅 버튼 (탭에 따라 지출 입력 / 적금 입출금 전환) -->
+  <button type="button" id="mainFabBtn" class="fab-btn" onclick="handleFabClick()">＋ 지출 입력</button>
 
   <!-- 지출 입력 / 수정 바텀시트 모달 -->
   <div id="expenseModal" class="modal-backdrop" onclick="closeExpenseModal(event)">
@@ -1199,10 +1458,8 @@
         <button type="button" class="modal-close" onclick="closeExpenseModal()">✕</button>
       </div>
 
-      <!-- 고정지출 수정 중 안내 배너 -->
       <div id="recurringEditBanner" class="recurring-edit-banner"></div>
 
-      <!-- 고정지출 원클릭 프리셋 -->
       <div id="presetBox" class="preset-box" style="display:none;">
         <div class="preset-label">
           <span>⚡ 고정지출 빠른 입력 (시트 [고정지출] 탭 관리)</span>
@@ -1220,7 +1477,7 @@
           <label class="form-label">카테고리</label>
           <div class="category-row-wrap">
             <div id="categoryPills" class="pill-group"></div>
-            <button type="button" class="calc-open-btn" onclick="openCalcModal()" title="금액 계산기">
+            <button type="button" class="calc-open-btn" onclick="openCalcModal('amountInput')" title="금액 계산기">
               🧮 계산기
             </button>
           </div>
@@ -1249,7 +1506,6 @@
           />
         </div>
 
-        <!-- 고정지출/할부 개월수 지정 -->
         <div id="monthsRowWrap" class="form-row">
           <label class="form-label">고정지출 반복 개월수</label>
           <div class="months-row">
@@ -1275,6 +1531,120 @@
         <div class="btn-row">
           <button type="button" id="cancelEditBtn" class="cancel-btn" onclick="closeExpenseModal()">닫기</button>
           <button type="submit" id="submitBtn" class="submit-btn">지출 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 적금 수시 입출금 / 자동이체 기록 바텀시트 모달 -->
+  <div id="savingTxModal" class="modal-backdrop" onclick="closeSavingTxModal(event)">
+    <div id="savingTxModalSheet" class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle-wrap" aria-hidden="true">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="modal-header">
+        <h3 class="modal-title">🏦 적금 입출금 기록</h3>
+        <button type="button" class="modal-close" onclick="closeSavingTxModal()">✕</button>
+      </div>
+
+      <form id="savingTxForm" onsubmit="handleSavingTxSubmit(event)">
+        <div class="form-row">
+          <label class="form-label" for="savTxAccountSelect">적금 계좌 선택</label>
+          <select id="savTxAccountSelect" required></select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">구분</label>
+          <div class="segment-toggle">
+            <button type="button" class="seg-btn active" data-txtype="추가입금" onclick="selectSavingTxType('추가입금')">＋ 추가입금</button>
+            <button type="button" class="seg-btn" data-txtype="출금" onclick="selectSavingTxType('출금')">－ 출금</button>
+            <button type="button" class="seg-btn" data-txtype="자동이체" onclick="selectSavingTxType('자동이체')">🔁 자동이체</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="savTxDateInput">날짜</label>
+          <input type="date" id="savTxDateInput" required />
+        </div>
+
+        <div class="form-row">
+          <div class="category-row-wrap" style="align-items:center; margin-bottom:6px;">
+            <label class="form-label" for="savTxAmountInput" style="margin-bottom:0;">금액 (원)</label>
+            <button type="button" class="calc-open-btn" onclick="openCalcModal('savTxAmountInput')">🧮 계산기</button>
+          </div>
+          <input
+            type="text"
+            id="savTxAmountInput"
+            inputmode="numeric"
+            placeholder="예: 300,000"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="savTxMemoInput">메모</label>
+          <input
+            type="text"
+            id="savTxMemoInput"
+            placeholder="예: 보너스 추가납입 / 비상금 출금"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="cancel-btn" onclick="closeSavingTxModal()">닫기</button>
+          <button type="submit" class="submit-btn">내역 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 적금 추가 / 설정 수정 바텀시트 모달 -->
+  <div id="savingAccountModal" class="modal-backdrop" onclick="closeSavingAccountModal(event)">
+    <div id="savingAccountModalSheet" class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle-wrap" aria-hidden="true">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="modal-header">
+        <h3 id="savAccModalTitle" class="modal-title">새 적금 추가</h3>
+        <button type="button" class="modal-close" onclick="closeSavingAccountModal()">✕</button>
+      </div>
+
+      <form id="savingAccountForm" onsubmit="handleSavingAccountSubmit(event)">
+        <div class="form-row">
+          <label class="form-label" for="savAccNameInput">적금 이름</label>
+          <input type="text" id="savAccNameInput" placeholder="예: 주택청약 / 비상금 적금" required />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">자동이체 설정 (기본 활성)</label>
+          <div class="segment-toggle" style="grid-template-columns: 1fr 1fr;">
+            <button type="button" class="seg-btn active" id="autoYnYesBtn" onclick="setAutoTransferToggle(true)">자동이체 사용 (ON)</button>
+            <button type="button" class="seg-btn" id="autoYnNoBtn" onclick="setAutoTransferToggle(false)">자동이체 끔 (OFF)</button>
+          </div>
+        </div>
+
+        <div id="autoConfigFields">
+          <div class="form-row">
+            <label class="form-label" for="savAccDayInput">매월 자동이체일 (1~31일)</label>
+            <input type="number" id="savAccDayInput" min="1" max="31" value="25" required />
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="savAccAmountInput">월 자동이체 금액 (원)</label>
+            <input type="text" id="savAccAmountInput" inputmode="numeric" placeholder="예: 500,000" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label" for="savAccNoteInput">비고 (만기일·금리 등)</label>
+          <input type="text" id="savAccNoteInput" placeholder="예: 연 4.0% / 2027-12 만기" />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="cancel-btn" onclick="closeSavingAccountModal()">닫기</button>
+          <button type="submit" id="savAccSubmitBtn" class="submit-btn">적금 등록</button>
         </div>
       </form>
     </div>
@@ -1400,25 +1770,25 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5zo54TBhQG3arwB70q0Yjo5ldK5AFihrpQGZttp1kXXq3FwRqhMXEmB-99cqcKnjH/exec';
     const CATEGORY_PALETTE = [
-      '#3182f6', // 파랑
-      '#00b86b', // 초록
-      '#f57c00', // 주황
-      '#8b5cf6', // 보라
-      '#ec4899', // 핑크
-      '#0891b2', // 청록
-      '#e11d48', // 로즈
-      '#65a30d', // 라임
-      '#4f46e5', // 인디고
-      '#d97706', // 앰버
-      '#0d9488', // 틸
-      '#9333ea'  // 퍼플
+      '#3182f6', '#00b86b', '#f57c00', '#8b5cf6', '#ec4899', '#0891b2',
+      '#e11d48', '#65a30d', '#4f46e5', '#d97706', '#0d9488', '#9333ea'
     ];
-    const CACHE_KEY = 'my_ledger_cache_v1';
+    const CACHE_KEY = 'my_ledger_cache_v2';
     const PW_KEY = 'my_ledger_pw_v1';
 
+    let activeMainTab = 'expense';
     let categories = [];
     let fixedPresets = [];
     let expenses = [];
+
+    // 적금 상태 (기존 가계부와 완전 분리)
+    let savingsAccounts = [];
+    let savingsHistory = [];
+    let savingTxFilter = '전체';
+    let selectedSavingTxType = '추가입금';
+    let editingSavingAccountId = null;
+    let savingAutoTransferOn = true;
+
     let currentMonth = getCurrentMonthKST();
     let selectedCategory = '';
     let activeFilter = '전체';
@@ -1427,33 +1797,32 @@
     let isSyncing = false;
 
     // 계산기 상태
+    let calcTargetInputId = 'amountInput';
     let calcTokens = [];
     let calcCurrent = '0';
     let calcJustEvaluated = false;
     let calcExprText = '';
 
-    // 자체 다이얼로그 resolver
+    // 다이얼로그 & 히스토리 상태
     let dialogResolver = null;
     let scopeResolver = null;
-
-    // 모달 뒤로가기(History) 제어 상태
     let modalHistoryDepth = 0;
     let ignoringPopCount = 0;
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dateInput').value = getTodayKST();
+      document.getElementById('savTxDateInput').value = getTodayKST();
       updateMonthLabel();
 
-      // 메인 화면 좌우 스와이프(전월/익월 이동) & 당겨서 새로고침 연결
       initMainSwipeNavigation();
       initPullToRefresh();
 
-      // 바텀시트 아래로 쓸어내려 닫기 제스처 연결
       enableSheetSwipeToClose(document.getElementById('expenseModalSheet'), () => closeExpenseModal());
+      enableSheetSwipeToClose(document.getElementById('savingTxModalSheet'), () => closeSavingTxModal());
+      enableSheetSwipeToClose(document.getElementById('savingAccountModalSheet'), () => closeSavingAccountModal());
       enableSheetSwipeToClose(document.getElementById('calcModalSheet'), () => closeCalcModal());
       enableSheetSwipeToClose(document.getElementById('shareModalSheet'), () => closeShareModal());
 
-      // 모바일/브라우저 뒤로가기 누를 때 열려 있는 모달만 닫기
       window.addEventListener('popstate', () => {
         if (ignoringPopCount > 0) {
           ignoringPopCount--;
@@ -1468,6 +1837,10 @@
           closeDialogModal(false, true);
         } else if (document.getElementById('calcModal').classList.contains('open')) {
           closeCalcModal(null, true);
+        } else if (document.getElementById('savingTxModal').classList.contains('open')) {
+          closeSavingTxModal(null, true);
+        } else if (document.getElementById('savingAccountModal').classList.contains('open')) {
+          closeSavingAccountModal(null, true);
         } else if (document.getElementById('expenseModal').classList.contains('open')) {
           closeExpenseModal(null, true);
         } else if (document.getElementById('shareModal').classList.contains('open')) {
@@ -1475,77 +1848,40 @@
         }
       });
 
-      const amountInput = document.getElementById('amountInput');
-      amountInput.addEventListener('input', (e) => {
-        const raw = e.target.value.replace(/[^0-9]/g, '');
-        e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+      ['amountInput', 'savTxAmountInput', 'savAccAmountInput'].forEach(inputId => {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          const raw = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+        });
       });
 
       document.addEventListener('keydown', (e) => {
         if (document.getElementById('scopeModal').classList.contains('open')) {
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            closeScopeModal(null);
-          }
+          if (e.key === 'Escape') { e.preventDefault(); closeScopeModal(null); }
           return;
         }
-
         if (document.getElementById('dialogModal').classList.contains('open')) {
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            closeDialogModal(false);
-          } else if (e.key === 'Enter') {
-            e.preventDefault();
-            closeDialogModal(true);
-          }
+          if (e.key === 'Escape') { e.preventDefault(); closeDialogModal(false); }
+          else if (e.key === 'Enter') { e.preventDefault(); closeDialogModal(true); }
           return;
         }
-
-        const calcOpen = document.getElementById('calcModal').classList.contains('open');
-        if (calcOpen) {
-          if (e.key === 'Escape') {
-            closeCalcModal();
-            return;
-          }
-          if (/^[0-9]$/.test(e.key)) {
-            e.preventDefault();
-            calcDigit(e.key);
-            return;
-          }
-          if (e.key === '.') {
-            e.preventDefault();
-            calcDot();
-            return;
-          }
-          if (['+', '-', '*', '/'].includes(e.key)) {
-            e.preventDefault();
-            calcOp(e.key);
-            return;
-          }
-          if (e.key === 'Enter' || e.key === '=') {
-            e.preventDefault();
-            calcEquals();
-            return;
-          }
-          if (e.key === 'Backspace') {
-            e.preventDefault();
-            calcBackspace();
-            return;
-          }
-          if (e.key === 'c' || e.key === 'C') {
-            e.preventDefault();
-            calcClear();
-            return;
-          }
+        if (document.getElementById('calcModal').classList.contains('open')) {
+          if (e.key === 'Escape') { closeCalcModal(); return; }
+          if (/^[0-9]$/.test(e.key)) { e.preventDefault(); calcDigit(e.key); return; }
+          if (e.key === '.') { e.preventDefault(); calcDot(); return; }
+          if (['+', '-', '*', '/'].includes(e.key)) { e.preventDefault(); calcOp(e.key); return; }
+          if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calcEquals(); return; }
+          if (e.key === 'Backspace') { e.preventDefault(); calcBackspace(); return; }
+          if (e.key === 'c' || e.key === 'C') { e.preventDefault(); calcClear(); return; }
           return;
         }
-
         if (e.key === 'Escape') {
-          if (document.getElementById('expenseModal').classList.contains('open')) {
-            closeExpenseModal();
-          } else if (document.getElementById('shareModal').classList.contains('open')) {
-            closeShareModal();
-          }
+          if (document.getElementById('savingTxModal').classList.contains('open')) closeSavingTxModal();
+          else if (document.getElementById('savingAccountModal').classList.contains('open')) closeSavingAccountModal();
+          else if (document.getElementById('expenseModal').classList.contains('open')) closeExpenseModal();
+          else if (document.getElementById('shareModal').classList.contains('open')) closeShareModal();
         }
       });
 
@@ -1561,26 +1897,518 @@
         if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
           selectedCategory = categories.length > 0 ? categories[0].name : '';
         }
-        renderFixedPresets();
-        renderCategoryPills();
-        renderFilterPills();
-        renderSummary();
-        renderList();
+        renderAllViews();
         hasRenderedOnce = true;
       }
 
       loadData(hasCache);
     });
 
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      document.getElementById('tabBtnExpense').classList.toggle('active', tab === 'expense');
+      document.getElementById('tabBtnSaving').classList.toggle('active', tab === 'saving');
+
+      document.getElementById('expenseTabView').style.display = tab === 'expense' ? 'block' : 'none';
+      document.getElementById('savingTabView').style.display = tab === 'saving' ? 'block' : 'none';
+
+      const fab = document.getElementById('mainFabBtn');
+      fab.textContent = tab === 'expense' ? '＋ 지출 입력' : '＋ 적금 입출금';
+
+      if (tab === 'saving') {
+        renderSavingsView();
+      }
+    }
+
+    function handleFabClick() {
+      if (activeMainTab === 'saving') {
+        openSavingTxModal();
+      } else {
+        openExpenseModal();
+      }
+    }
+
+    function renderAllViews() {
+      renderFixedPresets();
+      renderCategoryPills();
+      renderFilterPills();
+      renderSummary();
+      renderList();
+      renderSavingsView();
+    }
+
     function isAnyModalOrAuthOpen() {
       return (
         document.getElementById('scopeModal').classList.contains('open') ||
         document.getElementById('dialogModal').classList.contains('open') ||
         document.getElementById('expenseModal').classList.contains('open') ||
+        document.getElementById('savingTxModal').classList.contains('open') ||
+        document.getElementById('savingAccountModal').classList.contains('open') ||
         document.getElementById('calcModal').classList.contains('open') ||
         document.getElementById('shareModal').classList.contains('open') ||
         document.getElementById('authOverlay').classList.contains('show')
       );
+    }
+
+    function syncBodyScroll() {
+      const anyOpen =
+        document.getElementById('scopeModal').classList.contains('open') ||
+        document.getElementById('dialogModal').classList.contains('open') ||
+        document.getElementById('expenseModal').classList.contains('open') ||
+        document.getElementById('savingTxModal').classList.contains('open') ||
+        document.getElementById('savingAccountModal').classList.contains('open') ||
+        document.getElementById('shareModal').classList.contains('open') ||
+        document.getElementById('calcModal').classList.contains('open');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    /* ================= 적금 탭 렌더링 & 액션 ================= */
+    function renderSavingsView() {
+      const accContainer = document.getElementById('savingAccountList');
+      if (!savingsAccounts || savingsAccounts.length === 0) {
+        accContainer.innerHTML = '<div class="empty-msg">등록된 적금이 없습니다. 우측 상단 [＋ 적금 추가]로 등록해 보세요.</div>';
+      } else {
+        accContainer.innerHTML = savingsAccounts.map(acc => {
+          const isPaused = acc.status === '중지';
+          const autoDesc = isPaused
+            ? `자동이체 일시중지됨 · 설정액 월 ${formatWon(acc.autoAmount)}`
+            : (acc.autoTransfer
+                ? `매월 ${acc.autoDay}일 · ${formatWon(acc.autoAmount)} 자동이체`
+                : `자동이체 꺼짐 (수시 입출금 전용)`);
+          const noteHtml = acc.note ? ` · ${escapeHtml(acc.note)}` : '';
+
+          return `
+            <div class="saving-card ${isPaused ? 'paused' : ''}">
+              <div class="saving-card-top">
+                <div>
+                  <div class="saving-name-row">
+                    <span class="saving-name">${escapeHtml(acc.name)}</span>
+                    <span class="saving-status-badge ${isPaused ? 'paused' : 'active'}">${escapeHtml(acc.status)}</span>
+                  </div>
+                  <div class="saving-auto-info">${autoDesc}${noteHtml}</div>
+                </div>
+              </div>
+              <div class="saving-balance-box">
+                <span class="saving-balance-label">이 적금 총 금액</span>
+                <span class="saving-balance-val">${formatWon(acc.balance)}</span>
+              </div>
+              <div class="saving-card-actions">
+                <button type="button" class="sav-btn tx" onclick="openSavingTxModal('${escapeHtml(acc.id)}')">입출금</button>
+                <button type="button" class="sav-btn" onclick="openSavingAccountModal('${escapeHtml(acc.id)}')">설정</button>
+                <button type="button" class="sav-btn ${isPaused ? 'resume' : 'pause'}" onclick="toggleSavingStatus('${escapeHtml(acc.id)}')">
+                  ${isPaused ? '재개' : '중지'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const filterContainer = document.getElementById('savingFilterScroll');
+      const filterOptions = [{ id: '전체', name: '전체' }, ...savingsAccounts.map(a => ({ id: a.id, name: a.name }))];
+      if (!filterOptions.some(f => f.id === savingTxFilter)) savingTxFilter = '전체';
+
+      filterContainer.innerHTML = filterOptions.map(opt => `
+        <button
+          type="button"
+          class="filter-pill ${opt.id === savingTxFilter ? 'active' : ''}"
+          onclick="setSavingFilter('${escapeHtml(opt.id)}')"
+        ><span>${escapeHtml(opt.name)}</span></button>
+      `).join('');
+
+      let txList = [...(savingsHistory || [])];
+      if (savingTxFilter !== '전체') {
+        txList = txList.filter(t => t.accountId === savingTxFilter);
+      }
+      txList.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return b.id.localeCompare(a.id);
+      });
+
+      document.getElementById('savingTxCount').textContent = `${txList.length}건`;
+      const txContainer = document.getElementById('savingTxList');
+
+      if (txList.length === 0) {
+        txContainer.innerHTML = '<div class="empty-msg">적금 입출금 내역이 없습니다.</div>';
+        return;
+      }
+
+      txContainer.innerHTML = txList.map(tx => {
+        const shortDate = tx.date.length >= 10 ? `${tx.date.slice(5, 7)}/${tx.date.slice(8, 10)}` : tx.date;
+        const accObj = savingsAccounts.find(a => a.id === tx.accountId);
+        const accTitle = accObj ? accObj.name : (tx.accountName || tx.accountId);
+        const isMinus = tx.amount < 0 || tx.type === '출금';
+        const typeClass = tx.type === '출금' ? 'withdraw' : (tx.type === '자동이체' ? 'auto' : 'deposit');
+        const absAmt = Math.abs(Number(tx.amount) || 0);
+        const signedText = isMinus ? `-${formatWon(absAmt)}` : `+${formatWon(absAmt)}`;
+
+        return `
+          <div class="expense-item">
+            <div class="exp-left">
+              <div class="exp-meta">
+                <span class="exp-date">${escapeHtml(shortDate)}</span>
+                <span class="tx-type-badge ${typeClass}">${escapeHtml(tx.type)}</span>
+                <span class="exp-badge">${escapeHtml(accTitle)}</span>
+              </div>
+              <div class="exp-memo">${escapeHtml(tx.memo || tx.type)}</div>
+            </div>
+            <div class="exp-right">
+              <div class="exp-amount tx-amount ${isMinus ? 'minus' : 'plus'}">${signedText}</div>
+              <div class="exp-actions">
+                <button type="button" class="mini-btn del" onclick="deleteSavingTx('${escapeHtml(tx.id)}')">삭제</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setSavingFilter(accountId) {
+      savingTxFilter = accountId;
+      renderSavingsView();
+    }
+
+    function openSavingTxModal(preselectAccountId = '') {
+      if (!savingsAccounts || savingsAccounts.length === 0) {
+        showCustomAlert('안내', '먼저 [＋ 적금 추가] 버튼으로 적금 계좌를 등록해 주세요.');
+        return;
+      }
+
+      const select = document.getElementById('savTxAccountSelect');
+      select.innerHTML = savingsAccounts.map(acc => `
+        <option value="${escapeHtml(acc.id)}">${escapeHtml(acc.name)} (잔액: ${formatWon(acc.balance)})</option>
+      `).join('');
+
+      if (preselectAccountId && savingsAccounts.some(a => a.id === preselectAccountId)) {
+        select.value = preselectAccountId;
+      }
+
+      selectSavingTxType('추가입금');
+      document.getElementById('savTxDateInput').value = getTodayKST();
+      document.getElementById('savTxAmountInput').value = '';
+      document.getElementById('savTxMemoInput').value = '';
+
+      const sheetEl = document.getElementById('savingTxModalSheet');
+      resetSheetTransform(sheetEl);
+      sheetEl.scrollTop = 0;
+
+      const modal = document.getElementById('savingTxModal');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
+      syncBodyScroll();
+    }
+
+    function closeSavingTxModal(e, fromPopState = false) {
+      const modal = document.getElementById('savingTxModal');
+      if (e && e.target !== modal) return;
+      closeCalcModal(null, fromPopState);
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      resetSheetTransform(document.getElementById('savingTxModalSheet'));
+      syncBodyScroll();
+      if (!fromPopState) popModalHistory();
+    }
+
+    function selectSavingTxType(type) {
+      selectedSavingTxType = type;
+      document.querySelectorAll('#savingTxModal .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.txtype === type);
+      });
+
+      if (type === '자동이체') {
+        const accId = document.getElementById('savTxAccountSelect').value;
+        const acc = savingsAccounts.find(a => a.id === accId);
+        if (acc && acc.autoAmount > 0 && !document.getElementById('savTxAmountInput').value) {
+          document.getElementById('savTxAmountInput').value = Number(acc.autoAmount).toLocaleString('ko-KR');
+        }
+      }
+    }
+
+    async function handleSavingTxSubmit(e) {
+      e.preventDefault();
+      const pw = getSavedPassword();
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+
+      const accountId = document.getElementById('savTxAccountSelect').value;
+      const date = document.getElementById('savTxDateInput').value;
+      const rawAmt = document.getElementById('savTxAmountInput').value.replace(/[^0-9]/g, '');
+      const amount = Number(rawAmt);
+      const memo = document.getElementById('savTxMemoInput').value.trim();
+
+      if (!amount || amount <= 0) {
+        await showCustomAlert('입력 확인', '올바른 금액을 입력해 주세요.');
+        return;
+      }
+
+      const acc = savingsAccounts.find(a => a.id === accountId);
+      if (selectedSavingTxType === '출금' && acc && amount > acc.balance) {
+        const ok = await showCustomConfirm({
+          title: '잔액 초과 출금 확인',
+          message: `현재 '${acc.name}' 잔액(${formatWon(acc.balance)})보다 큰 금액을 출금합니다.\n계속 진행할까요?`,
+          confirmText: '출금 기록',
+          isDanger: true
+        });
+        if (!ok) return;
+      }
+
+      showLoading(true, '적금 내역 저장 중...');
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'add_saving_tx',
+            accountId: accountId,
+            date: date,
+            type: selectedSavingTxType,
+            amount: amount,
+            memo: memo,
+            pw: pw
+          })
+        });
+        const result = await res.json();
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
+        if (result.status !== 'ok') throw new Error(result.message || '저장 실패');
+
+        const signedDelta = selectedSavingTxType === '출금' ? -amount : amount;
+        if (acc) acc.balance = (Number(acc.balance) || 0) + signedDelta;
+        savingsHistory.unshift({
+          id: result.id || ('temp_tx_' + Date.now()),
+          date: date,
+          accountId: accountId,
+          accountName: acc ? acc.name : '',
+          type: selectedSavingTxType,
+          amount: signedDelta,
+          memo: memo
+        });
+
+        closeSavingTxModal();
+        saveCache();
+        renderSavingsView();
+        showLoading(false);
+        showToast(`${selectedSavingTxType} ${formatWon(amount)} 기록되었습니다.`);
+        loadData(true);
+      } catch (err) {
+        showLoading(false);
+        await showCustomAlert('저장 오류', err.message);
+      }
+    }
+
+    async function deleteSavingTx(txId) {
+      const pw = getSavedPassword();
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+      const target = savingsHistory.find(t => t.id === txId);
+      if (!target) return;
+
+      const ok = await showCustomConfirm({
+        title: '적금 내역 삭제',
+        message: `[${target.type}] ${formatWon(Math.abs(target.amount))}\n내역을 삭제하고 잔액을 되돌릴까요?`,
+        confirmText: '삭제',
+        isDanger: true
+      });
+      if (!ok) return;
+
+      showLoading(true, '내역 삭제 중...');
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete_saving_tx', id: txId, pw: pw })
+        });
+        const result = await res.json();
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
+        if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
+
+        const acc = savingsAccounts.find(a => a.id === target.accountId);
+        if (acc) acc.balance = (Number(acc.balance) || 0) - Number(target.amount || 0);
+        savingsHistory = savingsHistory.filter(t => t.id !== txId);
+
+        saveCache();
+        renderSavingsView();
+        showLoading(false);
+        showToast('적금 내역이 삭제되었습니다.');
+        loadData(true);
+      } catch (err) {
+        showLoading(false);
+        await showCustomAlert('삭제 오류', err.message);
+      }
+    }
+
+    function openSavingAccountModal(accountId = '') {
+      editingSavingAccountId = accountId || null;
+      const existing = editingSavingAccountId
+        ? savingsAccounts.find(a => a.id === editingSavingAccountId)
+        : null;
+
+      document.getElementById('savAccModalTitle').textContent = existing ? '적금 설정 수정' : '새 적금 추가';
+      document.getElementById('savAccSubmitBtn').textContent = existing ? '설정 저장' : '적금 등록';
+
+      document.getElementById('savAccNameInput').value = existing ? existing.name : '';
+      document.getElementById('savAccDayInput').value = existing ? existing.autoDay : 25;
+      document.getElementById('savAccAmountInput').value = existing && existing.autoAmount > 0
+        ? Number(existing.autoAmount).toLocaleString('ko-KR')
+        : '';
+      document.getElementById('savAccNoteInput').value = existing ? existing.note : '';
+      setAutoTransferToggle(existing ? existing.autoTransfer : true);
+
+      const sheetEl = document.getElementById('savingAccountModalSheet');
+      resetSheetTransform(sheetEl);
+      sheetEl.scrollTop = 0;
+
+      const modal = document.getElementById('savingAccountModal');
+      if (!modal.classList.contains('open')) {
+        modal.classList.add('open');
+        pushModalHistory();
+      }
+      syncBodyScroll();
+    }
+
+    function closeSavingAccountModal(e, fromPopState = false) {
+      const modal = document.getElementById('savingAccountModal');
+      if (e && e.target !== modal) return;
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      resetSheetTransform(document.getElementById('savingAccountModalSheet'));
+      editingSavingAccountId = null;
+      syncBodyScroll();
+      if (!fromPopState) popModalHistory();
+    }
+
+    function setAutoTransferToggle(isOn) {
+      savingAutoTransferOn = Boolean(isOn);
+      document.getElementById('autoYnYesBtn').classList.toggle('active', savingAutoTransferOn);
+      document.getElementById('autoYnNoBtn').classList.toggle('active', !savingAutoTransferOn);
+    }
+
+    async function handleSavingAccountSubmit(e) {
+      e.preventDefault();
+      const pw = getSavedPassword();
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+
+      const name = document.getElementById('savAccNameInput').value.trim();
+      const autoDay = Math.max(1, Math.min(31, Number(document.getElementById('savAccDayInput').value) || 25));
+      const autoAmount = Number(document.getElementById('savAccAmountInput').value.replace(/[^0-9]/g, '')) || 0;
+      const note = document.getElementById('savAccNoteInput').value.trim();
+
+      if (!name) {
+        await showCustomAlert('입력 확인', '적금 이름을 입력해 주세요.');
+        return;
+      }
+
+      const isEdit = Boolean(editingSavingAccountId);
+      const payload = isEdit
+        ? {
+            action: 'update_saving_account',
+            accountId: editingSavingAccountId,
+            name: name,
+            autoTransfer: savingAutoTransferOn,
+            autoDay: autoDay,
+            autoAmount: autoAmount,
+            note: note,
+            pw: pw
+          }
+        : {
+            action: 'add_saving_account',
+            name: name,
+            autoTransfer: savingAutoTransferOn,
+            autoDay: autoDay,
+            autoAmount: autoAmount,
+            note: note,
+            pw: pw
+          };
+
+      showLoading(true, isEdit ? '적금 설정 저장 중...' : '새 적금 등록 중...');
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
+        if (result.status !== 'ok') throw new Error(result.message || '처리 실패');
+
+        if (isEdit) {
+          const target = savingsAccounts.find(a => a.id === editingSavingAccountId);
+          if (target) {
+            target.name = name;
+            target.autoTransfer = savingAutoTransferOn;
+            target.autoDay = autoDay;
+            target.autoAmount = autoAmount;
+            target.note = note;
+          }
+        } else {
+          savingsAccounts.push({
+            id: result.accountId || ('SAV-' + String(savingsAccounts.length + 1).padStart(2, '0')),
+            name: name,
+            status: '진행중',
+            autoTransfer: savingAutoTransferOn,
+            autoDay: autoDay,
+            autoAmount: autoAmount,
+            balance: 0,
+            note: note
+          });
+        }
+
+        closeSavingAccountModal();
+        saveCache();
+        renderSavingsView();
+        showLoading(false);
+        showToast(isEdit ? '적금 설정이 수정되었습니다.' : `'${name}' 적금이 추가되었습니다.`);
+        loadData(true);
+      } catch (err) {
+        showLoading(false);
+        await showCustomAlert('오류', err.message);
+      }
+    }
+
+    async function toggleSavingStatus(accountId) {
+      const pw = getSavedPassword();
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+      const target = savingsAccounts.find(a => a.id === accountId);
+      if (!target) return;
+
+      const willPause = target.status === '진행중';
+      const ok = await showCustomConfirm({
+        title: willPause ? '적금 중지' : '적금 재개',
+        message: willPause
+          ? `'${target.name}' 적금을 중지할까요?\n중지 시 자동이체가 함께 꺼집니다.`
+          : `'${target.name}' 적금을 다시 진행중으로 변경할까요?\n자동이체도 다시 켜집니다.`,
+        confirmText: willPause ? '중지하기' : '재개하기',
+        isDanger: willPause
+      });
+      if (!ok) return;
+
+      const nextStatus = willPause ? '중지' : '진행중';
+      showLoading(true, '상태 변경 중...');
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'toggle_saving_status',
+            accountId: accountId,
+            status: nextStatus,
+            pw: pw
+          })
+        });
+        const result = await res.json();
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
+        if (result.status !== 'ok') throw new Error(result.message || '상태 변경 실패');
+
+        target.status = nextStatus;
+        target.autoTransfer = nextStatus === '진행중';
+        saveCache();
+        renderSavingsView();
+        showLoading(false);
+        showToast(`'${target.name}' 상태가 [${nextStatus}]로 변경되었습니다.`);
+        loadData(true);
+      } catch (err) {
+        showLoading(false);
+        await showCustomAlert('오류', err.message);
+      }
     }
 
     /* ================= 고정지출 그룹 판별 & 일괄 변환 유틸 ================= */
@@ -1601,8 +2429,6 @@
 
     function getRecurringGroup(targetItem) {
       if (!targetItem) return [];
-
-      // 1. 동일 일괄등록 배치 ID (exp_<timestamp>_<seq>_<rand>) 기준 탐색
       const idMatch = String(targetItem.id || '').match(/^exp_(\d+)_/);
       if (idMatch) {
         const prefix = `exp_${idMatch[1]}_`;
@@ -1616,8 +2442,6 @@
           });
         }
       }
-
-      // 2. 보조 탐색: 메모 끝의 (회차/총개월수) 패턴 + 동일 기본 메모 기준
       const parsed = parseRecurringMemo(targetItem.memo);
       if (parsed) {
         const suffix = `/${parsed.total})`;
@@ -1636,25 +2460,20 @@
           });
         }
       }
-
       return [targetItem];
     }
 
     function shiftRecurringDate(origTargetDate, newTargetDate, itemDate) {
-      if (!origTargetDate || !newTargetDate || origTargetDate === newTargetDate) {
-        return itemDate;
-      }
+      if (!origTargetDate || !newTargetDate || origTargetDate === newTargetDate) return itemDate;
       const [oy, om] = origTargetDate.split('-').map(Number);
       const [ny, nm, nd] = newTargetDate.split('-').map(Number);
       const [iy, im] = itemDate.split('-').map(Number);
-
       const monthDiff = (ny - oy) * 12 + (nm - om);
       const targetTotalMonths = (iy * 12 + (im - 1)) + monthDiff;
       const resYear = Math.floor(targetTotalMonths / 12);
       const resMonth0 = ((targetTotalMonths % 12) + 12) % 12;
       const maxDayInMonth = new Date(resYear, resMonth0 + 1, 0).getDate();
       const resDay = Math.min(nd, maxDayInMonth);
-
       return `${resYear}-${String(resMonth0 + 1).padStart(2, '0')}-${String(resDay).padStart(2, '0')}`;
     }
 
@@ -1662,7 +2481,6 @@
       const newInputTrimmed = String(newTargetMemoInput || '').trim();
       const parsedNew = parseRecurringMemo(newInputTrimmed);
       const newBase = parsedNew ? parsedNew.baseMemo : newInputTrimmed;
-
       const parsedSibling = parseRecurringMemo(siblingMemo);
       if (parsedSibling) {
         return newBase ? `${newBase} (${parsedSibling.fraction})` : `(${parsedSibling.fraction})`;
@@ -1672,15 +2490,10 @@
 
     function openScopeChoiceModal({ title, message, options }) {
       return new Promise((resolve) => {
-        if (scopeResolver) {
-          scopeResolver(null);
-          scopeResolver = null;
-        }
-
+        if (scopeResolver) { scopeResolver(null); scopeResolver = null; }
         const modal = document.getElementById('scopeModal');
         document.getElementById('scopeTitle').textContent = title;
         document.getElementById('scopeMsg').textContent = message;
-
         const btnsEl = document.getElementById('scopeBtns');
         btnsEl.innerHTML = '';
         options.forEach(opt => {
@@ -1691,13 +2504,8 @@
           btn.onclick = () => closeScopeModal(opt.value);
           btnsEl.appendChild(btn);
         });
-
         scopeResolver = resolve;
-
-        if (!modal.classList.contains('open')) {
-          modal.classList.add('open');
-          pushModalHistory();
-        }
+        if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
         syncBodyScroll();
       });
     }
@@ -1707,85 +2515,46 @@
       if (!modal.classList.contains('open')) return;
       modal.classList.remove('open');
       syncBodyScroll();
-
-      if (!fromPopState) {
-        popModalHistory();
-      }
-
-      if (scopeResolver) {
-        const resolve = scopeResolver;
-        scopeResolver = null;
-        resolve(result);
-      }
+      if (!fromPopState) popModalHistory();
+      if (scopeResolver) { const resolve = scopeResolver; scopeResolver = null; resolve(result); }
     }
 
-    /* ================= 자체 확인 / 알림 다이얼로그 ================= */
     function openDialog({ title = '확인', message = '', confirmText = '확인', cancelText = '취소', isDanger = false, showCancel = true }) {
       return new Promise((resolve) => {
-        if (dialogResolver) {
-          dialogResolver(false);
-          dialogResolver = null;
-        }
-
+        if (dialogResolver) { dialogResolver(false); dialogResolver = null; }
         const modal = document.getElementById('dialogModal');
-        const titleEl = document.getElementById('dialogTitle');
-        const msgEl = document.getElementById('dialogMsg');
+        document.getElementById('dialogTitle').textContent = title;
+        document.getElementById('dialogMsg').textContent = message;
         const cancelBtn = document.getElementById('dialogCancelBtn');
         const confirmBtn = document.getElementById('dialogConfirmBtn');
-
-        titleEl.textContent = title;
-        msgEl.textContent = message;
         cancelBtn.textContent = cancelText;
         cancelBtn.style.display = showCancel ? 'block' : 'none';
         confirmBtn.textContent = confirmText;
         confirmBtn.className = isDanger ? 'dialog-btn confirm danger' : 'dialog-btn confirm';
-
         dialogResolver = resolve;
-
-        if (!modal.classList.contains('open')) {
-          modal.classList.add('open');
-          pushModalHistory();
-        }
+        if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
         syncBodyScroll();
         setTimeout(() => confirmBtn.focus(), 30);
       });
     }
 
-    function showCustomConfirm(options) {
-      return openDialog({ ...options, showCancel: true });
-    }
-
-    function showCustomAlert(title, message) {
-      return openDialog({ title, message, confirmText: '확인', showCancel: false });
-    }
+    function showCustomConfirm(options) { return openDialog({ ...options, showCancel: true }); }
+    function showCustomAlert(title, message) { return openDialog({ title, message, confirmText: '확인', showCancel: false }); }
 
     function closeDialogModal(result = false, fromPopState = false) {
       const modal = document.getElementById('dialogModal');
       if (!modal.classList.contains('open')) return;
       modal.classList.remove('open');
       syncBodyScroll();
-
-      if (!fromPopState) {
-        popModalHistory();
-      }
-
-      if (dialogResolver) {
-        const resolve = dialogResolver;
-        dialogResolver = null;
-        resolve(Boolean(result));
-      }
+      if (!fromPopState) popModalHistory();
+      if (dialogResolver) { const resolve = dialogResolver; dialogResolver = null; resolve(Boolean(result)); }
     }
 
     /* ================= 메인 화면 좌우 스와이프 월 이동 ================= */
     function initMainSwipeNavigation() {
       const container = document.getElementById('mainContainer');
       if (!container) return;
-
-      let startX = 0;
-      let startY = 0;
-      let startTime = 0;
-      let tracking = false;
-      let lockedAxis = null;
+      let startX = 0, startY = 0, startTime = 0, tracking = false, lockedAxis = null;
 
       function resetContainerOffset() {
         container.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
@@ -1793,17 +2562,12 @@
       }
 
       document.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1 || isAnyModalOrAuthOpen()) {
+        if (activeMainTab !== 'expense' || e.touches.length !== 1 || isAnyModalOrAuthOpen()) {
           tracking = false;
           return;
         }
-
         const filterScroll = e.target.closest('#filterScroll');
-        if (filterScroll && filterScroll.scrollWidth > filterScroll.clientWidth) {
-          tracking = false;
-          return;
-        }
-
+        if (filterScroll && filterScroll.scrollWidth > filterScroll.clientWidth) { tracking = false; return; }
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         startTime = Date.now();
@@ -1813,20 +2577,12 @@
 
       document.addEventListener('touchmove', (e) => {
         if (!tracking || e.touches.length !== 1) return;
-
         const dx = e.touches[0].clientX - startX;
         const dy = e.touches[0].clientY - startY;
-
         if (!lockedAxis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
-          if (Math.abs(dx) > Math.abs(dy) * 1.25) {
-            lockedAxis = 'x';
-          } else {
-            lockedAxis = 'y';
-            tracking = false;
-            return;
-          }
+          if (Math.abs(dx) > Math.abs(dy) * 1.25) lockedAxis = 'x';
+          else { lockedAxis = 'y'; tracking = false; return; }
         }
-
         if (lockedAxis === 'x') {
           const dampedX = Math.max(-34, Math.min(34, dx * 0.22));
           container.style.transition = 'none';
@@ -1840,30 +2596,19 @@
         tracking = false;
         lockedAxis = null;
         resetContainerOffset();
-
         if (!wasHorizontal || !e.changedTouches || e.changedTouches.length === 0) return;
-
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         const elapsed = Math.max(1, Date.now() - startTime);
         const velocity = Math.abs(dx) / elapsed;
-
         if ((Math.abs(dx) > 65 || (Math.abs(dx) > 38 && velocity > 0.35)) && Math.abs(dx) > Math.abs(dy) * 1.3) {
-          if (dx < 0) {
-            changeMonth(1);
-          } else {
-            changeMonth(-1);
-          }
+          changeMonth(dx < 0 ? 1 : -1);
         }
       };
 
       document.addEventListener('touchend', handleTouchEnd, { passive: true });
       document.addEventListener('touchcancel', () => {
-        if (tracking) {
-          tracking = false;
-          lockedAxis = null;
-          resetContainerOffset();
-        }
+        if (tracking) { tracking = false; lockedAxis = null; resetContainerOffset(); }
       }, { passive: true });
     }
 
@@ -1873,7 +2618,6 @@
       const ptrIcon = document.getElementById('ptrIcon');
       const ptrText = document.getElementById('ptrText');
       if (!ptrEl) return;
-
       ptrEl.style.transition = 'height 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
       ptrEl.style.height = '0px';
       ptrEl.classList.remove('ready', 'refreshing');
@@ -1886,24 +2630,13 @@
       const ptrIcon = document.getElementById('ptrIcon');
       const ptrText = document.getElementById('ptrText');
       if (!ptrEl) return;
-
-      let startY = 0;
-      let startX = 0;
-      let pullDist = 0;
-      let isPulling = false;
+      let startY = 0, startX = 0, pullDist = 0, isPulling = false;
       const TRIGGER_THRESHOLD = 48;
 
       document.addEventListener('touchstart', (e) => {
-        if (isSyncing || isAnyModalOrAuthOpen() || e.touches.length !== 1) {
-          isPulling = false;
-          return;
-        }
+        if (isSyncing || isAnyModalOrAuthOpen() || e.touches.length !== 1) { isPulling = false; return; }
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        if (scrollTop > 0) {
-          isPulling = false;
-          return;
-        }
-
+        if (scrollTop > 0) { isPulling = false; return; }
         startY = e.touches[0].clientY;
         startX = e.touches[0].clientX;
         pullDist = 0;
@@ -1912,36 +2645,18 @@
 
       document.addEventListener('touchmove', (e) => {
         if (!isPulling || isSyncing || e.touches.length !== 1) return;
-
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        if (scrollTop > 0) {
-          isPulling = false;
-          resetPtrIndicator();
-          return;
-        }
-
+        if (scrollTop > 0) { isPulling = false; resetPtrIndicator(); return; }
         const dx = e.touches[0].clientX - startX;
         const dy = e.touches[0].clientY - startY;
-
-        if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 10) {
-          isPulling = false;
-          resetPtrIndicator();
-          return;
-        }
-
+        if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 10) { isPulling = false; resetPtrIndicator(); return; }
         if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.2) {
           if (e.cancelable) e.preventDefault();
           pullDist = Math.min(72, (dy - 8) * 0.45);
           ptrEl.style.transition = 'none';
           ptrEl.style.height = `${pullDist}px`;
-
-          if (pullDist >= TRIGGER_THRESHOLD) {
-            ptrEl.classList.add('ready');
-            ptrText.textContent = '놓으면 새로고침';
-          } else {
-            ptrEl.classList.remove('ready');
-            ptrText.textContent = '아래로 당겨서 새로고침';
-          }
+          if (pullDist >= TRIGGER_THRESHOLD) { ptrEl.classList.add('ready'); ptrText.textContent = '놓으면 새로고침'; }
+          else { ptrEl.classList.remove('ready'); ptrText.textContent = '아래로 당겨서 새로고침'; }
         }
       }, { passive: false });
 
@@ -1949,7 +2664,6 @@
         if (!isPulling) return;
         isPulling = false;
         ptrEl.style.transition = 'height 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
-
         if (pullDist >= TRIGGER_THRESHOLD && !isSyncing) {
           ptrEl.classList.remove('ready');
           ptrEl.classList.add('refreshing');
@@ -1965,11 +2679,7 @@
 
       document.addEventListener('touchend', finishPull, { passive: true });
       document.addEventListener('touchcancel', () => {
-        if (isPulling) {
-          isPulling = false;
-          pullDist = 0;
-          resetPtrIndicator();
-        }
+        if (isPulling) { isPulling = false; pullDist = 0; resetPtrIndicator(); }
       }, { passive: true });
     }
 
@@ -1986,7 +2696,6 @@
       }
     }
 
-    /* ================= 바텀시트 아래로 스와이프 닫기 ================= */
     function resetSheetTransform(sheetEl) {
       if (!sheetEl) return;
       sheetEl.style.transition = '';
@@ -1995,22 +2704,13 @@
 
     function enableSheetSwipeToClose(sheetEl, closeFn) {
       if (!sheetEl) return;
-
-      let startY = 0;
-      let startX = 0;
-      let currentY = 0;
-      let startTime = 0;
-      let isDragging = false;
-      let isClosing = false;
+      let startY = 0, startX = 0, currentY = 0, startTime = 0, isDragging = false, isClosing = false;
 
       sheetEl.addEventListener('touchstart', (e) => {
         if (isClosing || e.touches.length !== 1) return;
         const target = e.target;
-        if (target && target.tagName === 'TEXTAREA' && target.scrollHeight > target.clientHeight) {
-          return;
-        }
+        if (target && target.tagName === 'TEXTAREA' && target.scrollHeight > target.clientHeight) return;
         if (sheetEl.scrollTop > 0) return;
-
         startY = e.touches[0].clientY;
         startX = e.touches[0].clientX;
         currentY = 0;
@@ -2020,19 +2720,13 @@
 
       sheetEl.addEventListener('touchmove', (e) => {
         if (!isDragging || isClosing || e.touches.length !== 1) return;
-
         const deltaY = e.touches[0].clientY - startY;
         const deltaX = e.touches[0].clientX - startX;
-
         if (deltaY <= 0 || sheetEl.scrollTop > 0) {
-          if (currentY > 0) {
-            currentY = 0;
-            sheetEl.style.transform = '';
-          }
+          if (currentY > 0) { currentY = 0; sheetEl.style.transform = ''; }
           isDragging = false;
           return;
         }
-
         if (Math.abs(deltaY) > Math.abs(deltaX) && deltaY > 8) {
           if (e.cancelable) e.preventDefault();
           currentY = deltaY;
@@ -2044,30 +2738,18 @@
       const finishTouch = () => {
         if (!isDragging || isClosing) return;
         isDragging = false;
-
-        if (currentY <= 0) {
-          resetSheetTransform(sheetEl);
-          return;
-        }
-
+        if (currentY <= 0) { resetSheetTransform(sheetEl); return; }
         const elapsed = Math.max(1, Date.now() - startTime);
         const velocity = currentY / elapsed;
-
         if (currentY > 95 || (currentY > 45 && velocity > 0.45)) {
           isClosing = true;
           sheetEl.style.transition = 'transform 0.2s ease-out';
           sheetEl.style.transform = 'translateY(100%)';
-          setTimeout(() => {
-            closeFn();
-            resetSheetTransform(sheetEl);
-            isClosing = false;
-          }, 190);
+          setTimeout(() => { closeFn(); resetSheetTransform(sheetEl); isClosing = false; }, 190);
         } else {
           sheetEl.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
           sheetEl.style.transform = 'translateY(0)';
-          setTimeout(() => {
-            if (!isClosing) resetSheetTransform(sheetEl);
-          }, 220);
+          setTimeout(() => { if (!isClosing) resetSheetTransform(sheetEl); }, 220);
         }
         currentY = 0;
       };
@@ -2079,57 +2761,29 @@
     function hexToRgb(hex) {
       const clean = hex.replace('#', '');
       const num = parseInt(clean, 16);
-      return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255
-      };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function getCategoryStyle(categoryName) {
       const idx = categories.findIndex(c => c.name === categoryName);
-
       if (idx !== -1) {
         if (idx < CATEGORY_PALETTE.length) {
           const hex = CATEGORY_PALETTE[idx];
           const { r, g, b } = hexToRgb(hex);
-          const textR = Math.round(r * 0.85);
-          const textG = Math.round(g * 0.85);
-          const textB = Math.round(b * 0.85);
           return {
             hex: hex,
             bg: `rgba(${r}, ${g}, ${b}, 0.13)`,
-            text: `rgb(${textR}, ${textG}, ${textB})`
+            text: `rgb(${Math.round(r * 0.85)}, ${Math.round(g * 0.85)}, ${Math.round(b * 0.85)})`
           };
         }
         const hue = Math.round((idx * 137.508) % 360);
-        return {
-          hex: `hsl(${hue}, 72%, 46%)`,
-          bg: `hsla(${hue}, 80%, 50%, 0.13)`,
-          text: `hsl(${hue}, 75%, 36%)`
-        };
+        return { hex: `hsl(${hue}, 72%, 46%)`, bg: `hsla(${hue}, 80%, 50%, 0.13)`, text: `hsl(${hue}, 75%, 36%)` };
       }
-
       let hash = 0;
       const str = String(categoryName || '');
-      for (let i = 0; i < str.length; i++) {
-        hash = str.charCodeAt(i) + ((hash << 5) - hash);
-      }
+      for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
       const hue = Math.abs(hash) % 360;
-      return {
-        hex: `hsl(${hue}, 58%, 48%)`,
-        bg: `hsla(${hue}, 65%, 50%, 0.13)`,
-        text: `hsl(${hue}, 62%, 38%)`
-      };
-    }
-
-    function syncBodyScroll() {
-      const scopeOpen = document.getElementById('scopeModal').classList.contains('open');
-      const dialogOpen = document.getElementById('dialogModal').classList.contains('open');
-      const expenseOpen = document.getElementById('expenseModal').classList.contains('open');
-      const shareOpen = document.getElementById('shareModal').classList.contains('open');
-      const calcOpen = document.getElementById('calcModal').classList.contains('open');
-      document.body.style.overflow = (scopeOpen || dialogOpen || expenseOpen || shareOpen || calcOpen) ? 'hidden' : '';
+      return { hex: `hsl(${hue}, 58%, 48%)`, bg: `hsla(${hue}, 65%, 50%, 0.13)`, text: `hsl(${hue}, 62%, 38%)` };
     }
 
     /* ================= 간편 계산기 로직 ================= */
@@ -2154,9 +2808,7 @@
     function evaluateMathTokens(tokens) {
       if (!tokens || tokens.length === 0) return null;
       const clean = [...tokens];
-      if (typeof clean[clean.length - 1] === 'string') {
-        clean.pop();
-      }
+      if (typeof clean[clean.length - 1] === 'string') clean.pop();
       if (clean.length === 0) return null;
 
       const pass1 = [clean[0]];
@@ -2164,14 +2816,9 @@
         const op = clean[i];
         const nextVal = clean[i + 1];
         if (typeof nextVal !== 'number' || Number.isNaN(nextVal)) break;
-        if (op === '*') {
-          pass1[pass1.length - 1] = pass1[pass1.length - 1] * nextVal;
-        } else if (op === '/') {
-          if (nextVal === 0) return NaN;
-          pass1[pass1.length - 1] = pass1[pass1.length - 1] / nextVal;
-        } else {
-          pass1.push(op, nextVal);
-        }
+        if (op === '*') pass1[pass1.length - 1] = pass1[pass1.length - 1] * nextVal;
+        else if (op === '/') { if (nextVal === 0) return NaN; pass1[pass1.length - 1] = pass1[pass1.length - 1] / nextVal; }
+        else pass1.push(op, nextVal);
       }
 
       let result = pass1[0];
@@ -2182,7 +2829,6 @@
         if (op === '+') result += nextVal;
         else if (op === '-') result -= nextVal;
       }
-
       return Math.round(result * 1000000) / 1000000;
     }
 
@@ -2191,46 +2837,34 @@
       const displayEl = document.getElementById('calcDisplay');
       const previewEl = document.getElementById('calcLivePreview');
 
-      if (calcJustEvaluated) {
-        exprEl.innerHTML = escapeHtml(calcExprText) || ' ';
-      } else if (calcTokens.length > 0) {
-        const tokensStr = calcTokens.map(t => (typeof t === 'number' ? formatCalcNumberStr(t) : opSymbol(t))).join(' ');
-        exprEl.textContent = tokensStr;
-      } else {
-        exprEl.innerHTML = ' ';
-      }
+      if (calcJustEvaluated) exprEl.innerHTML = escapeHtml(calcExprText) || ' ';
+      else if (calcTokens.length > 0) exprEl.textContent = calcTokens.map(t => (typeof t === 'number' ? formatCalcNumberStr(t) : opSymbol(t))).join(' ');
+      else exprEl.innerHTML = ' ';
 
       displayEl.textContent = formatCalcNumberStr(calcCurrent);
 
       if (!calcJustEvaluated && calcTokens.length >= 2 && calcCurrent !== '오류') {
-        const previewTokens = [...calcTokens, Number(calcCurrent)];
-        const val = evaluateMathTokens(previewTokens);
-        if (val !== null && Number.isFinite(val)) {
-          const rounded = Math.round(val);
-          previewEl.textContent = `= ${rounded.toLocaleString('ko-KR')}원`;
-        } else if (Number.isNaN(val)) {
-          previewEl.textContent = '0으로 나눌 수 없음';
-        } else {
-          previewEl.textContent = '';
-        }
+        const val = evaluateMathTokens([...calcTokens, Number(calcCurrent)]);
+        if (val !== null && Number.isFinite(val)) previewEl.textContent = `= ${Math.round(val).toLocaleString('ko-KR')}원`;
+        else if (Number.isNaN(val)) previewEl.textContent = '0으로 나눌 수 없음';
+        else previewEl.textContent = '';
       } else {
         previewEl.textContent = '';
       }
     }
 
-    function openCalcModal() {
+    function openCalcModal(targetId = 'amountInput') {
+      calcTargetInputId = targetId || 'amountInput';
       const modal = document.getElementById('calcModal');
-      const existingRaw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
+      const targetEl = document.getElementById(calcTargetInputId);
+      const existingRaw = targetEl ? targetEl.value.replace(/[^0-9]/g, '') : '';
       calcTokens = [];
       calcCurrent = existingRaw ? String(Number(existingRaw)) : '0';
       calcJustEvaluated = false;
       calcExprText = '';
       updateCalcUI();
       resetSheetTransform(document.getElementById('calcModalSheet'));
-      if (!modal.classList.contains('open')) {
-        modal.classList.add('open');
-        pushModalHistory();
-      }
+      if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
       syncBodyScroll();
     }
 
@@ -2241,167 +2875,66 @@
       modal.classList.remove('open');
       resetSheetTransform(document.getElementById('calcModalSheet'));
       syncBodyScroll();
-      if (!fromPopState) {
-        popModalHistory();
-      }
+      if (!fromPopState) popModalHistory();
     }
 
-    function calcClear() {
-      calcTokens = [];
-      calcCurrent = '0';
-      calcJustEvaluated = false;
-      calcExprText = '';
-      updateCalcUI();
-    }
-
+    function calcClear() { calcTokens = []; calcCurrent = '0'; calcJustEvaluated = false; calcExprText = ''; updateCalcUI(); }
     function calcBackspace() {
-      if (calcCurrent === '오류' || calcJustEvaluated) {
-        calcClear();
-        return;
-      }
-      if (calcCurrent.length <= 1 || (calcCurrent.length === 2 && calcCurrent.startsWith('-'))) {
-        calcCurrent = '0';
-      } else {
-        calcCurrent = calcCurrent.slice(0, -1);
-      }
+      if (calcCurrent === '오류' || calcJustEvaluated) { calcClear(); return; }
+      if (calcCurrent.length <= 1 || (calcCurrent.length === 2 && calcCurrent.startsWith('-'))) calcCurrent = '0';
+      else calcCurrent = calcCurrent.slice(0, -1);
       updateCalcUI();
     }
-
     function calcDigit(d) {
-      if (calcCurrent === '오류' || calcJustEvaluated) {
-        calcTokens = [];
-        calcCurrent = '0';
-        calcJustEvaluated = false;
-        calcExprText = '';
-      }
-
-      if (calcCurrent === '0') {
-        if (d === '0' || d === '00' || d === '000') {
-          calcCurrent = '0';
-        } else {
-          calcCurrent = d;
-        }
-      } else {
-        if (calcCurrent.replace(/[^0-9]/g, '').length >= 12) return;
-        calcCurrent += d;
-      }
+      if (calcCurrent === '오류' || calcJustEvaluated) { calcTokens = []; calcCurrent = '0'; calcJustEvaluated = false; calcExprText = ''; }
+      if (calcCurrent === '0') calcCurrent = (d === '0' || d === '00' || d === '000') ? '0' : d;
+      else { if (calcCurrent.replace(/[^0-9]/g, '').length >= 12) return; calcCurrent += d; }
       updateCalcUI();
     }
-
     function calcDot() {
-      if (calcCurrent === '오류' || calcJustEvaluated) {
-        calcTokens = [];
-        calcCurrent = '0.';
-        calcJustEvaluated = false;
-        calcExprText = '';
-        updateCalcUI();
-        return;
-      }
-      if (!calcCurrent.includes('.')) {
-        calcCurrent += '.';
-        updateCalcUI();
-      }
+      if (calcCurrent === '오류' || calcJustEvaluated) { calcTokens = []; calcCurrent = '0.'; calcJustEvaluated = false; calcExprText = ''; updateCalcUI(); return; }
+      if (!calcCurrent.includes('.')) { calcCurrent += '.'; updateCalcUI(); }
     }
-
     function calcOp(op) {
-      if (calcCurrent === '오류') {
-        calcClear();
-      }
-      if (calcJustEvaluated) {
-        calcTokens = [Number(calcCurrent), op];
-        calcCurrent = '0';
-        calcJustEvaluated = false;
-        calcExprText = '';
-        updateCalcUI();
-        return;
-      }
-      if (calcTokens.length >= 2 && calcCurrent === '0') {
-        calcTokens[calcTokens.length - 1] = op;
-      } else {
-        calcTokens.push(Number(calcCurrent), op);
-        calcCurrent = '0';
-      }
+      if (calcCurrent === '오류') calcClear();
+      if (calcJustEvaluated) { calcTokens = [Number(calcCurrent), op]; calcCurrent = '0'; calcJustEvaluated = false; calcExprText = ''; updateCalcUI(); return; }
+      if (calcTokens.length >= 2 && calcCurrent === '0') calcTokens[calcTokens.length - 1] = op;
+      else { calcTokens.push(Number(calcCurrent), op); calcCurrent = '0'; }
       updateCalcUI();
     }
-
     function calcEquals() {
-      if (calcCurrent === '오류' || calcJustEvaluated) return;
-      if (calcTokens.length === 0) return;
-
+      if (calcCurrent === '오류' || calcJustEvaluated || calcTokens.length === 0) return;
       const fullTokens = [...calcTokens, Number(calcCurrent)];
       const result = evaluateMathTokens(fullTokens);
       calcExprText = fullTokens.map(t => (typeof t === 'number' ? formatCalcNumberStr(t) : opSymbol(t))).join(' ') + ' =';
       calcTokens = [];
       calcJustEvaluated = true;
-
-      if (result === null || !Number.isFinite(result)) {
-        calcCurrent = '오류';
-      } else {
-        calcCurrent = String(result);
-      }
+      calcCurrent = (result === null || !Number.isFinite(result)) ? '오류' : String(result);
       updateCalcUI();
     }
-
     function applyCalcToAmount() {
-      if (calcCurrent === '오류') {
-        showToast('올바른 수식을 입력해 주세요.');
-        return;
-      }
-
+      if (calcCurrent === '오류') { showToast('올바른 수식을 입력해 주세요.'); return; }
       let finalVal = Number(calcCurrent);
-      if (!calcJustEvaluated && calcTokens.length > 0) {
-        const fullTokens = [...calcTokens, Number(calcCurrent)];
-        finalVal = evaluateMathTokens(fullTokens);
-      }
-
-      if (finalVal === null || !Number.isFinite(finalVal)) {
-        showToast('0으로 나눌 수 없습니다.');
-        return;
-      }
-
+      if (!calcJustEvaluated && calcTokens.length > 0) finalVal = evaluateMathTokens([...calcTokens, Number(calcCurrent)]);
+      if (finalVal === null || !Number.isFinite(finalVal)) { showToast('0으로 나눌 수 없습니다.'); return; }
       const roundedWon = Math.round(finalVal);
-      if (roundedWon <= 0) {
-        showToast('0원보다 큰 금액만 적용할 수 있습니다.');
-        return;
-      }
-
-      document.getElementById('amountInput').value = roundedWon.toLocaleString('ko-KR');
+      if (roundedWon <= 0) { showToast('0원보다 큰 금액만 적용할 수 있습니다.'); return; }
+      const targetEl = document.getElementById(calcTargetInputId);
+      if (targetEl) targetEl.value = roundedWon.toLocaleString('ko-KR');
       closeCalcModal();
       showToast(`계산 결과 ${roundedWon.toLocaleString('ko-KR')}원이 입력되었습니다.`);
     }
 
     /* ================= 인증 / 데이터 로직 ================= */
-    function getSavedPassword() {
-      try {
-        return localStorage.getItem(PW_KEY) || '';
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function savePassword(pw) {
-      try {
-        localStorage.setItem(PW_KEY, pw);
-      } catch (e) {}
-    }
-
-    function clearPassword() {
-      try {
-        localStorage.removeItem(PW_KEY);
-      } catch (e) {}
-    }
-
-    function clearCache() {
-      try {
-        localStorage.removeItem(CACHE_KEY);
-      } catch (e) {}
-    }
+    function getSavedPassword() { try { return localStorage.getItem(PW_KEY) || ''; } catch (e) { return ''; } }
+    function savePassword(pw) { try { localStorage.setItem(PW_KEY, pw); } catch (e) {} }
+    function clearPassword() { try { localStorage.removeItem(PW_KEY); } catch (e) {} }
+    function clearCache() { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
 
     function showAuthOverlay(errorMsg = '') {
       const overlay = document.getElementById('authOverlay');
       const input = document.getElementById('authPwInput');
-      const errEl = document.getElementById('authErrorMsg');
-      errEl.textContent = errorMsg;
+      document.getElementById('authErrorMsg').textContent = errorMsg;
       input.value = '';
       overlay.classList.add('show');
       setTimeout(() => input.focus(), 50);
@@ -2417,12 +2950,16 @@
       closeDialogModal(false);
       closeCalcModal();
       closeExpenseModal();
+      closeSavingTxModal();
+      closeSavingAccountModal();
       closeShareModal();
       clearPassword();
       clearCache();
       categories = [];
       fixedPresets = [];
       expenses = [];
+      savingsAccounts = [];
+      savingsHistory = [];
       hasRenderedOnce = false;
       document.getElementById('summaryList').innerHTML = '<div class="empty-msg">잠금 해제 후 확인할 수 있습니다.</div>';
       document.getElementById('expenseList').innerHTML = '';
@@ -2449,10 +2986,7 @@
       const errEl = document.getElementById('authErrorMsg');
       const pw = input.value;
 
-      if (!pw) {
-        errEl.textContent = '비밀번호를 입력해 주세요.';
-        return;
-      }
+      if (!pw) { errEl.textContent = '비밀번호를 입력해 주세요.'; return; }
 
       errEl.textContent = '';
       btn.disabled = true;
@@ -2484,17 +3018,15 @@
       categories = data.categories || [];
       fixedPresets = data.fixedPresets || [];
       expenses = data.expenses || [];
+      savingsAccounts = data.savingsAccounts || [];
+      savingsHistory = data.savingsHistory || [];
       saveCache();
 
       if (!selectedCategory || !categories.some(c => c.name === selectedCategory)) {
         selectedCategory = categories.length > 0 ? categories[0].name : '';
       }
 
-      renderFixedPresets();
-      renderCategoryPills();
-      renderFilterPills();
-      renderSummary();
-      renderList();
+      renderAllViews();
       hasRenderedOnce = true;
     }
 
@@ -2503,7 +3035,9 @@
         localStorage.setItem(CACHE_KEY, JSON.stringify({
           categories: categories,
           fixedPresets: fixedPresets,
-          expenses: expenses
+          expenses: expenses,
+          savingsAccounts: savingsAccounts,
+          savingsHistory: savingsHistory
         }));
       } catch (e) {}
     }
@@ -2513,13 +3047,13 @@
         const raw = localStorage.getItem(CACHE_KEY);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.expenses)) {
-          return false;
-        }
+        if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.expenses)) return false;
         categories = parsed.categories;
         fixedPresets = parsed.fixedPresets || [];
         expenses = parsed.expenses;
-        return categories.length > 0 || expenses.length > 0;
+        savingsAccounts = parsed.savingsAccounts || [];
+        savingsHistory = parsed.savingsHistory || [];
+        return categories.length > 0 || expenses.length > 0 || savingsAccounts.length > 0;
       } catch (e) {
         return false;
       }
@@ -2527,15 +3061,10 @@
 
     function getTodayKST() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
-    function getCurrentMonthKST() {
-      return getTodayKST().slice(0, 7);
-    }
+    function getCurrentMonthKST() { return getTodayKST().slice(0, 7); }
 
     function getPrevMonthStr(ym) {
       const [y, m] = ym.split('-').map(Number);
@@ -2546,10 +3075,7 @@
     function shiftDays(dateStr, deltaDays) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d + deltaDays);
-      const yy = dt.getFullYear();
-      const mm = String(dt.getMonth() + 1).padStart(2, '0');
-      const dd = String(dt.getDate()).padStart(2, '0');
-      return `${yy}-${mm}-${dd}`;
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
     function addMonthsYM(ym, addMonths) {
@@ -2568,9 +3094,7 @@
         .split("'").join(amp + '#39;');
     }
 
-    function formatWon(num) {
-      return Number(num || 0).toLocaleString('ko-KR') + '원';
-    }
+    function formatWon(num) { return Number(num || 0).toLocaleString('ko-KR') + '원'; }
 
     function showLoading(show, text) {
       const el = document.getElementById('loading');
@@ -2589,12 +3113,7 @@
 
     function playMonthTransition(delta) {
       const animClass = delta > 0 ? 'month-anim-next' : 'month-anim-prev';
-      const targets = [
-        document.getElementById('monthLabel'),
-        document.getElementById('summaryCard'),
-        document.getElementById('listCard')
-      ];
-      targets.forEach(el => {
+      [document.getElementById('monthLabel'), document.getElementById('summaryCard'), document.getElementById('listCard')].forEach(el => {
         if (!el) return;
         el.classList.remove('month-anim-next', 'month-anim-prev');
         void el.offsetWidth;
@@ -2619,12 +3138,7 @@
 
     async function loadData(isBackground = false, fromPullToRefresh = false) {
       const pw = getSavedPassword();
-      if (!pw) {
-        if (fromPullToRefresh) resetPtrIndicator();
-        showAuthOverlay('');
-        return;
-      }
-
+      if (!pw) { if (fromPullToRefresh) resetPtrIndicator(); showAuthOverlay(''); return; }
       const useOverlay = !isBackground && !hasRenderedOnce && !fromPullToRefresh;
       if (useOverlay) showLoading(true, '구글 시트 동기화 중...');
       isSyncing = true;
@@ -2632,24 +3146,13 @@
       try {
         const res = await fetch(`${SCRIPT_URL}?pw=${encodeURIComponent(pw)}`);
         const data = await res.json();
-
-        if (data.authError) {
-          handleAuthError(data.message);
-          return;
-        }
+        if (data.authError) { handleAuthError(data.message); return; }
         if (data.status !== 'ok') throw new Error(data.message || '불러오기 실패');
-
         applyLoadedData(data);
-
-        if (!isBackground && !useOverlay) {
-          showToast('최신 내역으로 동기화되었습니다.');
-        }
+        if (!isBackground && !useOverlay) showToast('최신 내역으로 동기화되었습니다.');
       } catch (err) {
-        if (!hasRenderedOnce) {
-          showCustomAlert('불러오기 실패', '데이터를 불러오지 못했습니다.\n' + err.message);
-        } else {
-          showToast('동기화 지연 · 잠시 후 다시 당겨서 새로고침해 주세요.');
-        }
+        if (!hasRenderedOnce) showCustomAlert('불러오기 실패', '데이터를 불러오지 못했습니다.\n' + err.message);
+        else showToast('동기화 지연 · 잠시 후 다시 당겨서 새로고침해 주세요.');
       } finally {
         isSyncing = false;
         if (useOverlay) showLoading(false);
@@ -2662,7 +3165,6 @@
       document.getElementById('amountInput').value = '';
       document.getElementById('memoInput').value = '';
       document.getElementById('dateInput').value = getTodayKST();
-
       document.getElementById('formTitle').textContent = '지출 입력';
       document.getElementById('submitBtn').textContent = '지출 저장';
       document.getElementById('cancelEditBtn').textContent = '닫기';
@@ -2670,10 +3172,7 @@
       document.getElementById('recurringEditBanner').style.display = 'none';
       document.getElementById('expenseModalSheet').classList.remove('editing');
       setMonths(1);
-
-      if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) {
-        selectedCategory = categories[0].name;
-      }
+      if (categories.length > 0 && !categories.some(c => c.name === selectedCategory)) selectedCategory = categories[0].name;
       renderFixedPresets();
       renderCategoryPills();
     }
@@ -2684,10 +3183,7 @@
       const sheetEl = document.getElementById('expenseModalSheet');
       resetSheetTransform(sheetEl);
       sheetEl.scrollTop = 0;
-      if (!modal.classList.contains('open')) {
-        modal.classList.add('open');
-        pushModalHistory();
-      }
+      if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
       syncBodyScroll();
     }
 
@@ -2700,62 +3196,40 @@
       resetSheetTransform(document.getElementById('expenseModalSheet'));
       resetExpenseForm();
       syncBodyScroll();
-      if (!fromPopState) {
-        popModalHistory();
-      }
+      if (!fromPopState) popModalHistory();
     }
 
     function renderFixedPresets() {
       const box = document.getElementById('presetBox');
       const container = document.getElementById('presetScroll');
-
-      if (editingId || fixedPresets.length === 0) {
-        box.style.display = 'none';
-        return;
-      }
-
+      if (editingId || fixedPresets.length === 0) { box.style.display = 'none'; return; }
       box.style.display = 'block';
       container.innerHTML = fixedPresets.map((item, idx) => {
         const mTag = item.months > 1 ? ` · ${item.months}개월` : '';
-        return `
-          <button type="button" class="preset-chip" onclick="applyFixedPreset(${idx})">
-            ${escapeHtml(item.name)} (${Number(item.amount).toLocaleString('ko-KR')}원${mTag})
-          </button>
-        `;
+        return `<button type="button" class="preset-chip" onclick="applyFixedPreset(${idx})">${escapeHtml(item.name)} (${Number(item.amount).toLocaleString('ko-KR')}원${mTag})</button>`;
       }).join('');
     }
 
     function applyFixedPreset(idx) {
       const item = fixedPresets[idx];
       if (!item) return;
-
-      if (item.category) {
-        selectedCategory = item.category;
-        renderCategoryPills();
-      }
-      document.getElementById('amountInput').value = item.amount > 0
-        ? Number(item.amount).toLocaleString('ko-KR')
-        : '';
+      if (item.category) { selectedCategory = item.category; renderCategoryPills(); }
+      document.getElementById('amountInput').value = item.amount > 0 ? Number(item.amount).toLocaleString('ko-KR') : '';
       document.getElementById('memoInput').value = item.name;
       setMonths(item.months || 1);
-
       showToast(`'${item.name}' 입력됨 · 개월수 확인 후 저장하세요.`);
     }
 
     function setMonths(m) {
       const val = Math.max(1, Math.min(60, Number(m) || 1));
       document.getElementById('monthsInput').value = val;
-      document.querySelectorAll('.month-chip').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.m) === val);
-      });
+      document.querySelectorAll('.month-chip').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.m) === val));
       updateMonthsHint();
     }
 
     function onCustomMonthsInput() {
       const val = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
-      document.querySelectorAll('.month-chip').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.m) === val);
-      });
+      document.querySelectorAll('.month-chip').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.m) === val));
       updateMonthsHint();
     }
 
@@ -2763,20 +3237,11 @@
       const hint = document.getElementById('monthsHint');
       const submitBtn = document.getElementById('submitBtn');
       const m = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
-
-      if (editingId || m <= 1) {
-        hint.style.display = 'none';
-        if (!editingId) submitBtn.textContent = '지출 저장';
-        return;
-      }
-
+      if (editingId || m <= 1) { hint.style.display = 'none'; if (!editingId) submitBtn.textContent = '지출 저장'; return; }
       const dateVal = document.getElementById('dateInput').value || getTodayKST();
       const startYM = dateVal.slice(0, 7);
-      const startLabel = addMonthsYM(startYM, 0);
-      const endLabel = addMonthsYM(startYM, m - 1);
-
       hint.style.display = 'block';
-      hint.textContent = `📅 ${startLabel} ~ ${endLabel}까지 총 ${m}개월간 매월 자동 등록됩니다.`;
+      hint.textContent = `📅 ${addMonthsYM(startYM, 0)} ~ ${addMonthsYM(startYM, m - 1)}까지 총 ${m}개월간 매월 자동 등록됩니다.`;
       submitBtn.textContent = `${m}개월 고정지출 저장`;
     }
 
@@ -2786,63 +3251,32 @@
         container.innerHTML = '<span style="font-size:13px; color:var(--sub);">구글 시트 [설정] 탭에 카테고리를 추가해 주세요.</span>';
         return;
       }
-
       const list = [...categories.map(c => c.name)];
-      if (selectedCategory && !list.includes(selectedCategory)) {
-        list.push(selectedCategory);
-      }
-
+      if (selectedCategory && !list.includes(selectedCategory)) list.push(selectedCategory);
       container.innerHTML = list.map(name => {
         const isActive = name === selectedCategory;
         const catStyle = getCategoryStyle(name);
         const inlineStyle = isActive
           ? `background:${catStyle.hex}; color:#ffffff; border-color:${catStyle.hex};`
           : `background:${catStyle.bg}; color:${catStyle.text}; border-color:transparent;`;
-
-        return `
-          <button
-            type="button"
-            class="pill ${isActive ? 'active' : ''}"
-            style="${inlineStyle}"
-            onclick="selectCategory('${escapeHtml(name)}')"
-          >${escapeHtml(name)}</button>
-        `;
+        return `<button type="button" class="pill ${isActive ? 'active' : ''}" style="${inlineStyle}" onclick="selectCategory('${escapeHtml(name)}')">${escapeHtml(name)}</button>`;
       }).join('');
     }
 
-    function selectCategory(name) {
-      selectedCategory = name;
-      renderCategoryPills();
-    }
+    function selectCategory(name) { selectedCategory = name; renderCategoryPills(); }
 
     function renderFilterPills() {
       const container = document.getElementById('filterScroll');
       const names = ['전체', ...categories.map(c => c.name)];
       if (!names.includes(activeFilter)) activeFilter = '전체';
-
       container.innerHTML = names.map(name => {
-        const dotHtml = name === '전체'
-          ? ''
-          : `<span class="filter-dot" style="background:${getCategoryStyle(name).hex};"></span>`;
-        return `
-          <button
-            type="button"
-            class="filter-pill ${name === activeFilter ? 'active' : ''}"
-            onclick="setFilter('${escapeHtml(name)}')"
-          >${dotHtml}<span>${escapeHtml(name)}</span></button>
-        `;
+        const dotHtml = name === '전체' ? '' : `<span class="filter-dot" style="background:${getCategoryStyle(name).hex};"></span>`;
+        return `<button type="button" class="filter-pill ${name === activeFilter ? 'active' : ''}" onclick="setFilter('${escapeHtml(name)}')">${dotHtml}<span>${escapeHtml(name)}</span></button>`;
       }).join('');
     }
 
-    function setFilter(name) {
-      activeFilter = name;
-      renderFilterPills();
-      renderList();
-    }
-
-    function getMonthExpenses(ym = currentMonth) {
-      return expenses.filter(item => String(item.date).startsWith(ym));
-    }
+    function setFilter(name) { activeFilter = name; renderFilterPills(); renderList(); }
+    function getMonthExpenses(ym = currentMonth) { return expenses.filter(item => String(item.date).startsWith(ym)); }
 
     function renderSummary() {
       const monthExps = getMonthExpenses(currentMonth);
@@ -2850,37 +3284,21 @@
       document.getElementById('totalSpent').textContent = formatWon(total);
 
       const prevMonth = getPrevMonthStr(currentMonth);
-      const prevExps = getMonthExpenses(prevMonth);
-      const prevTotal = prevExps.reduce((sum, item) => sum + item.amount, 0);
+      const prevTotal = getMonthExpenses(prevMonth).reduce((sum, item) => sum + item.amount, 0);
       const momEl = document.getElementById('momBadge');
 
-      if (prevTotal === 0 && total === 0) {
-        momEl.className = 'mom-badge';
-        momEl.textContent = '전월 및 당월 지출 내역 없음';
-      } else if (prevTotal === 0) {
-        momEl.className = 'mom-badge';
-        momEl.textContent = '지난달 지출 기록 없음';
-      } else {
+      if (prevTotal === 0 && total === 0) { momEl.className = 'mom-badge'; momEl.textContent = '전월 및 당월 지출 내역 없음'; }
+      else if (prevTotal === 0) { momEl.className = 'mom-badge'; momEl.textContent = '지난달 지출 기록 없음'; }
+      else {
         const diff = total - prevTotal;
-        if (diff < 0) {
-          momEl.className = 'mom-badge less';
-          momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(Math.abs(diff))} 덜 쓰는 중`;
-        } else if (diff > 0) {
-          momEl.className = 'mom-badge more';
-          momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(diff)} 더 썼어요`;
-        } else {
-          momEl.className = 'mom-badge';
-          momEl.textContent = `지난달(${formatWon(prevTotal)})과 지출 금액 동일`;
-        }
+        if (diff < 0) { momEl.className = 'mom-badge less'; momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(Math.abs(diff))} 덜 쓰는 중`; }
+        else if (diff > 0) { momEl.className = 'mom-badge more'; momEl.textContent = `지난달(${formatWon(prevTotal)})보다 ${formatWon(diff)} 더 썼어요`; }
+        else { momEl.className = 'mom-badge'; momEl.textContent = `지난달(${formatWon(prevTotal)})과 지출 금액 동일`; }
       }
 
       const spentMap = {};
-      monthExps.forEach(item => {
-        spentMap[item.category] = (spentMap[item.category] || 0) + item.amount;
-      });
-
+      monthExps.forEach(item => { spentMap[item.category] = (spentMap[item.category] || 0) + item.amount; });
       const knownNames = new Set(categories.map(c => c.name));
-
       const shareBarWrap = document.getElementById('shareBarWrap');
       const shareBar = document.getElementById('shareBar');
       const shareLegend = document.getElementById('shareLegend');
@@ -2889,88 +3307,38 @@
         const segments = [];
         categories.forEach((cat) => {
           const val = spentMap[cat.name] || 0;
-          if (val > 0) {
-            segments.push({
-              name: cat.name,
-              val: val,
-              pct: Math.round((val / total) * 100),
-              color: getCategoryStyle(cat.name).hex
-            });
-          }
+          if (val > 0) segments.push({ name: cat.name, val, pct: Math.round((val / total) * 100), color: getCategoryStyle(cat.name).hex });
         });
+        const otherVal = Object.entries(spentMap).filter(([name]) => !knownNames.has(name)).reduce((sum, [, val]) => sum + val, 0);
+        if (otherVal > 0) segments.push({ name: '기타', val: otherVal, pct: Math.round((otherVal / total) * 100), color: '#94a3b8' });
 
-        const otherVal = Object.entries(spentMap)
-          .filter(([name]) => !knownNames.has(name))
-          .reduce((sum, [, val]) => sum + val, 0);
-
-        if (otherVal > 0) {
-          segments.push({
-            name: '기타',
-            val: otherVal,
-            pct: Math.round((otherVal / total) * 100),
-            color: '#94a3b8'
-          });
-        }
-
-        shareBar.innerHTML = segments.map(seg => `
-          <div class="share-seg" style="width:${(seg.val / total) * 100}%; background:${seg.color};"></div>
-        `).join('');
-
-        shareLegend.innerHTML = segments.map(seg => `
-          <div class="legend-item">
-            <span class="legend-dot" style="background:${seg.color};"></span>
-            <span>${escapeHtml(seg.name)} ${seg.pct}%</span>
-          </div>
-        `).join('');
-
+        shareBar.innerHTML = segments.map(seg => `<div class="share-seg" style="width:${(seg.val / total) * 100}%; background:${seg.color};"></div>`).join('');
+        shareLegend.innerHTML = segments.map(seg => `<div class="legend-item"><span class="legend-dot" style="background:${seg.color};"></span><span>${escapeHtml(seg.name)} ${seg.pct}%</span></div>`).join('');
         shareBarWrap.style.display = 'block';
       } else {
         shareBarWrap.style.display = 'none';
       }
 
       const container = document.getElementById('summaryList');
-      if (categories.length === 0) {
-        container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>';
-        return;
-      }
+      if (categories.length === 0) { container.innerHTML = '<div class="empty-msg">설정된 카테고리가 없습니다.</div>'; return; }
 
       let html = categories.map(cat => {
         const spent = spentMap[cat.name] || 0;
         const limit = cat.limit || 0;
         const catStyle = getCategoryStyle(cat.name);
-        let remainHtml = '';
-        let subLeft = `사용 ${formatWon(spent)}`;
-        let subRight = '';
-        let barHtml = '';
-        let stateClass = '';
-        let tagHtml = '';
+        let remainHtml = '', subLeft = `사용 ${formatWon(spent)}`, subRight = '', barHtml = '', stateClass = '', tagHtml = '';
 
         if (limit > 0) {
           const remain = limit - spent;
           const pct = Math.round((spent / limit) * 100);
-          const barWidth = Math.min(pct, 100);
-
-          if (pct >= 100) {
-            stateClass = 'over';
-            tagHtml = `<span class="status-tag over">초과</span>`;
-          } else if (pct >= 80) {
-            stateClass = 'warn';
-            tagHtml = `<span class="status-tag warn">임박</span>`;
-          }
-
-          if (remain >= 0) {
-            remainHtml = `<span class="summary-remain ${stateClass}">${formatWon(remain)} 남음</span>`;
-          } else {
-            remainHtml = `<span class="summary-remain over">${formatWon(Math.abs(remain))} 초과</span>`;
-          }
-
+          if (pct >= 100) { stateClass = 'over'; tagHtml = `<span class="status-tag over">초과</span>`; }
+          else if (pct >= 80) { stateClass = 'warn'; tagHtml = `<span class="status-tag warn">임박</span>`; }
+          remainHtml = remain >= 0
+            ? `<span class="summary-remain ${stateClass}">${formatWon(remain)} 남음</span>`
+            : `<span class="summary-remain over">${formatWon(Math.abs(remain))} 초과</span>`;
           subLeft = `사용 ${formatWon(spent)} (${pct}%)`;
           subRight = `한도 ${formatWon(limit)}`;
-          barHtml = `
-            <div class="progress-track">
-              <div class="progress-fill ${stateClass}" style="width:${barWidth}%;"></div>
-            </div>
-          `;
+          barHtml = `<div class="progress-track"><div class="progress-fill ${stateClass}" style="width:${Math.min(pct, 100)}%;"></div></div>`;
         } else {
           remainHtml = `<span class="summary-remain nolimit">한도 미설정</span>`;
         }
@@ -2985,50 +3353,26 @@
               ${remainHtml}
             </div>
             ${barHtml}
-            <div class="summary-sub">
-              <span>${subLeft}</span>
-              <span>${subRight}</span>
-            </div>
+            <div class="summary-sub"><span>${subLeft}</span><span>${subRight}</span></div>
           </div>
         `;
       }).join('');
 
-      const otherSpent = Object.entries(spentMap)
-        .filter(([name]) => !knownNames.has(name))
-        .reduce((sum, [, val]) => sum + val, 0);
-
+      const otherSpent = Object.entries(spentMap).filter(([name]) => !knownNames.has(name)).reduce((sum, [, val]) => sum + val, 0);
       if (otherSpent > 0) {
-        html += `
-          <div class="summary-item">
-            <div class="summary-top">
-              <span class="summary-cat" style="background:var(--bg); color:var(--sub);">기타 (변경/삭제된 카테고리)</span>
-              <span class="summary-remain nolimit">사용 ${formatWon(otherSpent)}</span>
-            </div>
-          </div>
-        `;
+        html += `<div class="summary-item"><div class="summary-top"><span class="summary-cat" style="background:var(--bg); color:var(--sub);">기타 (변경/삭제된 카테고리)</span><span class="summary-remain nolimit">사용 ${formatWon(otherSpent)}</span></div></div>`;
       }
-
       container.innerHTML = html;
     }
 
     function renderList() {
       let list = getMonthExpenses(currentMonth);
-      if (activeFilter !== '전체') {
-        list = list.filter(item => item.category === activeFilter);
-      }
-
-      list.sort((a, b) => {
-        if (b.date !== a.date) return b.date.localeCompare(a.date);
-        return b.id.localeCompare(a.id);
-      });
+      if (activeFilter !== '전체') list = list.filter(item => item.category === activeFilter);
+      list.sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.id.localeCompare(a.id)));
 
       document.getElementById('listCount').textContent = `${list.length}건`;
       const container = document.getElementById('expenseList');
-
-      if (list.length === 0) {
-        container.innerHTML = '<div class="empty-msg">등록된 지출 내역이 없습니다.</div>';
-        return;
-      }
+      if (list.length === 0) { container.innerHTML = '<div class="empty-msg">등록된 지출 내역이 없습니다.</div>'; return; }
 
       container.innerHTML = list.map(item => {
         const shortDate = item.date.length >= 10 ? `${item.date.slice(5, 7)}/${item.date.slice(8, 10)}` : item.date;
@@ -3077,37 +3421,22 @@
     async function handleSubmit(e) {
       e.preventDefault();
       const pw = getSavedPassword();
-      if (!pw) {
-        showAuthOverlay('다시 로그인해 주세요.');
-        return;
-      }
-
-      if (!selectedCategory) {
-        await showCustomAlert('입력 확인', '카테고리를 선택해 주세요.');
-        return;
-      }
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+      if (!selectedCategory) { await showCustomAlert('입력 확인', '카테고리를 선택해 주세요.'); return; }
 
       const date = document.getElementById('dateInput').value;
-      const amountRaw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
-      const amount = Number(amountRaw);
+      const amount = Number(document.getElementById('amountInput').value.replace(/[^0-9]/g, ''));
       const memo = document.getElementById('memoInput').value.trim();
       const months = Math.max(1, Math.min(60, Number(document.getElementById('monthsInput').value) || 1));
 
-      if (!amount || amount <= 0) {
-        await showCustomAlert('입력 확인', '올바른 금액을 입력해 주세요.');
-        return;
-      }
+      if (!amount || amount <= 0) { await showCustomAlert('입력 확인', '올바른 금액을 입력해 주세요.'); return; }
 
       const targetEditId = editingId;
       const targetCat = selectedCategory;
 
-      // 수정 모드 처리
       if (targetEditId) {
         const origTarget = expenses.find(item => item.id === targetEditId);
-        if (!origTarget) {
-          await showCustomAlert('수정 오류', '수정할 원본 내역을 찾을 수 없습니다.');
-          return;
-        }
+        if (!origTarget) { await showCustomAlert('수정 오류', '수정할 원본 내역을 찾을 수 없습니다.'); return; }
 
         const group = getRecurringGroup(origTarget);
         let itemsToUpdate = [origTarget];
@@ -3115,22 +3444,11 @@
         if (group.length > 1) {
           const targetPos = group.findIndex(item => item.id === targetEditId);
           const afterItems = targetPos >= 0 ? group.slice(targetPos) : [origTarget];
-
-          const options = [
-            { label: '이 내역만 수정 (1건)', value: 'single', variant: 'soft' }
-          ];
+          const options = [{ label: '이 내역만 수정 (1건)', value: 'single', variant: 'soft' }];
           if (afterItems.length > 1 && afterItems.length < group.length) {
-            options.push({
-              label: `이 내역 및 이후 모두 수정 (${afterItems.length}건)`,
-              value: 'after',
-              variant: 'soft'
-            });
+            options.push({ label: `이 내역 및 이후 모두 수정 (${afterItems.length}건)`, value: 'after', variant: 'soft' });
           }
-          options.push({
-            label: `함께 등록된 전체 수정 (${group.length}건)`,
-            value: 'all',
-            variant: 'confirm'
-          });
+          options.push({ label: `함께 등록된 전체 수정 (${group.length}건)`, value: 'all', variant: 'confirm' });
           options.push({ label: '취소', value: null, variant: 'cancel' });
 
           const scope = await openScopeChoiceModal({
@@ -3138,75 +3456,31 @@
             message: `'${origTarget.memo || '(내용 없음)'}'\n총 ${group.length}건이 함께 등록된 고정지출입니다.\n수정할 범위를 선택해 주세요.`,
             options
           });
-
-          if (!scope) return; // 취소 시 수정 모달 유지
+          if (!scope) return;
           if (scope === 'after') itemsToUpdate = afterItems;
           else if (scope === 'all') itemsToUpdate = group;
-          else itemsToUpdate = [origTarget];
         }
 
-        const updates = itemsToUpdate.map(item => {
-          if (itemsToUpdate.length === 1) {
-            return {
-              id: item.id,
-              date: date,
-              category: targetCat,
-              amount: amount,
-              memo: memo
-            };
-          }
-          return {
-            id: item.id,
-            date: shiftRecurringDate(origTarget.date, date, item.date),
-            category: targetCat,
-            amount: amount,
-            memo: buildRecurringMemo(memo, item.memo)
-          };
-        });
+        const updates = itemsToUpdate.map(item => (itemsToUpdate.length === 1
+          ? { id: item.id, date, category: targetCat, amount, memo }
+          : { id: item.id, date: shiftRecurringDate(origTarget.date, date, item.date), category: targetCat, amount, memo: buildRecurringMemo(memo, item.memo) }
+        ));
 
         const first = updates[0];
-        const payload = {
-          action: 'update',
-          id: first.id,
-          date: first.date,
-          category: first.category,
-          amount: first.amount,
-          memo: first.memo,
-          updates: updates,
-          pw: pw
-        };
-
         showLoading(true, updates.length > 1 ? `고정지출 ${updates.length}건 수정 중...` : '구글 시트 저장 중...');
         try {
           const res = await fetch(SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({ action: 'update', ...first, updates, pw })
           });
           const result = await res.json();
-
-          if (result.authError) {
-            showLoading(false);
-            handleAuthError(result.message);
-            return;
-          }
+          if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
           if (result.status !== 'ok') throw new Error(result.message || '수정 실패');
 
           if (!result.batchHandled && updates.length > 1) {
-            const restRes = await runChunkedRequests(updates.slice(1), (u) => ({
-              action: 'update',
-              id: u.id,
-              date: u.date,
-              category: u.category,
-              amount: u.amount,
-              memo: u.memo,
-              pw: pw
-            }));
-            if (restRes.authError) {
-              showLoading(false);
-              handleAuthError(restRes.message);
-              return;
-            }
+            const restRes = await runChunkedRequests(updates.slice(1), (u) => ({ action: 'update', ...u, pw }));
+            if (restRes.authError) { showLoading(false); handleAuthError(restRes.message); return; }
           }
 
           const updateMap = new Map(updates.map(u => [u.id, u]));
@@ -3219,12 +3493,7 @@
           renderSummary();
           renderList();
           showLoading(false);
-
-          showToast(
-            updates.length > 1
-              ? `${updates.length}건의 고정지출 내역이 수정되었습니다.`
-              : '내역이 수정되었습니다.'
-          );
+          showToast(updates.length > 1 ? `${updates.length}건의 고정지출 내역이 수정되었습니다.` : '내역이 수정되었습니다.');
           loadData(true);
         } catch (err) {
           showLoading(false);
@@ -3233,43 +3502,18 @@
         return;
       }
 
-      // 신규 추가 모드 처리
-      const payload = {
-        action: 'add',
-        date: date,
-        category: targetCat,
-        amount: amount,
-        memo: memo,
-        months: months,
-        pw: pw
-      };
-
       showLoading(true, '구글 시트 저장 중...');
       try {
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action: 'add', date, category: targetCat, amount, memo, months, pw })
         });
         const result = await res.json();
-
-        if (result.authError) {
-          showLoading(false);
-          handleAuthError(result.message);
-          return;
-        }
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
         if (result.status !== 'ok') throw new Error(result.message || '저장 실패');
 
-        if (months === 1) {
-          expenses.unshift({
-            id: 'temp_' + Date.now(),
-            date: date,
-            category: targetCat,
-            amount: amount,
-            memo: memo
-          });
-        }
-
+        if (months === 1) expenses.unshift({ id: 'temp_' + Date.now(), date, category: targetCat, amount, memo });
         closeExpenseModal();
         currentMonth = date.slice(0, 7);
         updateMonthLabel();
@@ -3277,13 +3521,7 @@
         renderSummary();
         renderList();
         showLoading(false);
-
-        if (months > 1) {
-          showToast(`${months}개월 고정지출이 모두 등록되었습니다.`);
-        } else {
-          showToast('지출이 저장되었습니다.');
-        }
-
+        showToast(months > 1 ? `${months}개월 고정지출이 모두 등록되었습니다.` : '지출이 저장되었습니다.');
         loadData(true);
       } catch (err) {
         showLoading(false);
@@ -3292,10 +3530,7 @@
     }
 
     function startEdit(id) {
-      if (String(id).startsWith('temp_')) {
-        showToast('잠시만요, 시트 동기화 완료 후 수정할 수 있습니다.');
-        return;
-      }
+      if (String(id).startsWith('temp_')) { showToast('잠시만요, 시트 동기화 완료 후 수정할 수 있습니다.'); return; }
       const target = expenses.find(item => item.id === id);
       if (!target) return;
 
@@ -3328,24 +3563,14 @@
       renderCategoryPills();
 
       const modal = document.getElementById('expenseModal');
-      if (!modal.classList.contains('open')) {
-        modal.classList.add('open');
-        pushModalHistory();
-      }
+      if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
       syncBodyScroll();
     }
 
     async function deleteExpense(id) {
       const pw = getSavedPassword();
-      if (!pw) {
-        showAuthOverlay('다시 로그인해 주세요.');
-        return;
-      }
-      if (String(id).startsWith('temp_')) {
-        showToast('잠시만요, 시트 동기화 완료 후 삭제할 수 있습니다.');
-        return;
-      }
-
+      if (!pw) { showAuthOverlay('다시 로그인해 주세요.'); return; }
+      if (String(id).startsWith('temp_')) { showToast('잠시만요, 시트 동기화 완료 후 삭제할 수 있습니다.'); return; }
       const target = expenses.find(item => item.id === id);
       if (!target) return;
 
@@ -3355,22 +3580,11 @@
       if (group.length > 1) {
         const targetPos = group.findIndex(item => item.id === id);
         const afterItems = targetPos >= 0 ? group.slice(targetPos) : [target];
-
-        const options = [
-          { label: '이 내역만 삭제 (1건)', value: 'single', variant: 'soft-danger' }
-        ];
+        const options = [{ label: '이 내역만 삭제 (1건)', value: 'single', variant: 'soft-danger' }];
         if (afterItems.length > 1 && afterItems.length < group.length) {
-          options.push({
-            label: `이 내역 및 이후 모두 삭제 (${afterItems.length}건)`,
-            value: 'after',
-            variant: 'soft-danger'
-          });
+          options.push({ label: `이 내역 및 이후 모두 삭제 (${afterItems.length}건)`, value: 'after', variant: 'soft-danger' });
         }
-        options.push({
-          label: `함께 등록된 전체 삭제 (${group.length}건)`,
-          value: 'all',
-          variant: 'confirm danger'
-        });
+        options.push({ label: `함께 등록된 전체 삭제 (${group.length}건)`, value: 'all', variant: 'confirm danger' });
         options.push({ label: '취소', value: null, variant: 'cancel' });
 
         const scope = await openScopeChoiceModal({
@@ -3378,19 +3592,13 @@
           message: `'${target.memo || '(내용 없음)'}' (${formatWon(target.amount)})\n총 ${group.length}건이 함께 등록된 고정지출입니다.\n삭제할 범위를 선택해 주세요.`,
           options
         });
-
         if (!scope) return;
         if (scope === 'after') itemsToDelete = afterItems;
         else if (scope === 'all') itemsToDelete = group;
-        else itemsToDelete = [target];
       } else {
-        const confirmMsg = target.memo
-          ? `'${target.memo}' (${formatWon(target.amount)})\n내역을 삭제할까요?`
-          : `${formatWon(target.amount)} 내역을 삭제할까요?`;
-
         const ok = await showCustomConfirm({
           title: '지출 내역 삭제',
-          message: confirmMsg,
+          message: target.memo ? `'${target.memo}' (${formatWon(target.amount)})\n내역을 삭제할까요?` : `${formatWon(target.amount)} 내역을 삭제할까요?`,
           confirmText: '삭제',
           isDanger: true
         });
@@ -3405,33 +3613,15 @@
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'delete',
-            id: targetIds[0],
-            ids: targetIds,
-            pw: pw
-          })
+          body: JSON.stringify({ action: 'delete', id: targetIds[0], ids: targetIds, pw })
         });
         const result = await res.json();
-
-        if (result.authError) {
-          showLoading(false);
-          handleAuthError(result.message);
-          return;
-        }
+        if (result.authError) { showLoading(false); handleAuthError(result.message); return; }
         if (result.status !== 'ok') throw new Error(result.message || '삭제 실패');
 
         if (!result.batchHandled && targetIds.length > 1) {
-          const restRes = await runChunkedRequests(targetIds.slice(1), (delId) => ({
-            action: 'delete',
-            id: delId,
-            pw: pw
-          }));
-          if (restRes.authError) {
-            showLoading(false);
-            handleAuthError(restRes.message);
-            return;
-          }
+          const restRes = await runChunkedRequests(targetIds.slice(1), (delId) => ({ action: 'delete', id: delId, pw }));
+          if (restRes.authError) { showLoading(false); handleAuthError(restRes.message); return; }
         }
 
         if (editingId && deleteSet.has(editingId)) closeExpenseModal();
@@ -3440,12 +3630,7 @@
         renderSummary();
         renderList();
         showLoading(false);
-        showToast(
-          targetIds.length > 1
-            ? `${targetIds.length}건의 고정지출 내역이 삭제되었습니다.`
-            : '내역이 삭제되었습니다.'
-        );
-
+        showToast(targetIds.length > 1 ? `${targetIds.length}건의 고정지출 내역이 삭제되었습니다.` : '내역이 삭제되었습니다.');
         loadData(true);
       } catch (err) {
         showLoading(false);
@@ -3468,10 +3653,7 @@
       sheetEl.scrollTop = 0;
 
       const modal = document.getElementById('shareModal');
-      if (!modal.classList.contains('open')) {
-        modal.classList.add('open');
-        pushModalHistory();
-      }
+      if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalHistory(); }
       syncBodyScroll();
     }
 
@@ -3482,21 +3664,15 @@
       modal.classList.remove('open');
       resetSheetTransform(document.getElementById('shareModalSheet'));
       syncBodyScroll();
-      if (!fromPopState) {
-        popModalHistory();
-      }
+      if (!fromPopState) popModalHistory();
     }
 
     function updateSharePreview() {
-      const checkedNames = Array.from(document.querySelectorAll('#shareChecks input:checked'))
-        .map(el => el.value);
+      const checkedNames = Array.from(document.querySelectorAll('#shareChecks input:checked')).map(el => el.value);
       const includeDetails = document.getElementById('includeDetailsCheck').checked;
-
       const monthExps = getMonthExpenses(currentMonth);
       const spentMap = {};
-      monthExps.forEach(item => {
-        spentMap[item.category] = (spentMap[item.category] || 0) + item.amount;
-      });
+      monthExps.forEach(item => { spentMap[item.category] = (spentMap[item.category] || 0) + item.amount; });
 
       const [, m] = currentMonth.split('-');
       const today = getTodayKST();
@@ -3512,13 +3688,9 @@
         const cat = categories.find(c => c.name === name);
         const spent = spentMap[name] || 0;
         const limit = cat ? cat.limit : 0;
-
         if (limit > 0) {
           const remain = limit - spent;
-          const statusText = remain >= 0
-            ? `${formatWon(remain)} 남음`
-            : `${formatWon(Math.abs(remain))} 초과`;
-          lines.push(`• ${name}: ${statusText} (사용 ${formatWon(spent)} / 한도 ${formatWon(limit)})`);
+          lines.push(`• ${name}: ${remain >= 0 ? `${formatWon(remain)} 남음` : `${formatWon(Math.abs(remain))} 초과`} (사용 ${formatWon(spent)} / 한도 ${formatWon(limit)})`);
         } else {
           lines.push(`• ${name}: ${formatWon(spent)} 사용 (한도 미설정)`);
         }
@@ -3527,31 +3699,22 @@
       if (includeDetails) {
         const selectedSet = new Set(checkedNames);
         const catExps = monthExps.filter(item => selectedSet.has(item.category));
-
         let anchorDate = today;
         if (currentMonth !== getCurrentMonthKST() && catExps.length > 0) {
           anchorDate = catExps.reduce((max, item) => (item.date > max ? item.date : max), catExps[0].date);
         }
         const cutoffDate = shiftDays(anchorDate, -4);
-
         const recent5Days = catExps
           .filter(item => item.date >= cutoffDate && item.date <= anchorDate)
-          .sort((a, b) => {
-            if (b.date !== a.date) return b.date.localeCompare(a.date);
-            return b.id.localeCompare(a.id);
-          });
+          .sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.id.localeCompare(a.id)));
 
         lines.push('');
         lines.push('[최근 5일 지출내역]');
-        if (recent5Days.length === 0) {
-          lines.push('- 최근 5일간 지출 내역 없음');
-        } else {
+        if (recent5Days.length === 0) lines.push('- 최근 5일간 지출 내역 없음');
+        else {
           recent5Days.forEach(item => {
-            const shortD = item.date.length >= 10
-              ? `${item.date.slice(5, 7)}/${item.date.slice(8, 10)}`
-              : item.date;
-            const memoPart = item.memo ? ` (${item.memo})` : '';
-            lines.push(`- ${shortD} [${item.category}] ${formatWon(item.amount)}${memoPart}`);
+            const shortD = item.date.length >= 10 ? `${item.date.slice(5, 7)}/${item.date.slice(8, 10)}` : item.date;
+            lines.push(`- ${shortD} [${item.category}] ${formatWon(item.amount)}${item.memo ? ` (${item.memo})` : ''}`);
           });
         }
       }
@@ -3561,34 +3724,19 @@
 
     async function shareToKakao() {
       const text = document.getElementById('sharePreview').value;
-      if (!text || text.includes('하나 이상 선택')) {
-        showToast('공유할 카테고리를 선택해 주세요.');
-        return;
-      }
-
+      if (!text || text.includes('하나 이상 선택')) { showToast('공유할 카테고리를 선택해 주세요.'); return; }
       if (navigator.share) {
-        try {
-          await navigator.share({ title: '토토지갑 잔여금액', text: text });
-          closeShareModal();
-          return;
-        } catch (err) {
-          if (err.name === 'AbortError') return;
-        }
+        try { await navigator.share({ title: '토토지갑 잔여금액', text }); closeShareModal(); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
       }
-
       await copyShareText();
     }
 
     async function copyShareText() {
       const textarea = document.getElementById('sharePreview');
-      const text = textarea.value;
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          textarea.select();
-          document.execCommand('copy');
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(textarea.value);
+        else { textarea.select(); document.execCommand('copy'); }
         showToast('클립보드에 복사되었습니다! 카톡에 붙여넣기 하세요.');
         closeShareModal();
       } catch (err) {
